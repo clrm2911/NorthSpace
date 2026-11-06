@@ -110,3 +110,11 @@ Si el embedding de la pregunta falla o el fragmento no tiene embedding, se usa l
 
 ### D-034 · Planeación cerrada · Decidido · 2026-11-03
 No se reabren decisiones salvo bloqueo real (algo que no funcione); en ese caso se usa la lista de recortes y se registra aquí.
+
+## Implementación (Corte A)
+
+### D-035 · Versiones fijadas: Prisma 7.10.1 y vitest 4.1 · Por defecto · 2026-11-05
+La etiqueta `latest` de `prisma` en npm apuntaba a `8.0.0-rc.30` (candidata) mientras `@prisma/client` estaba en 7.10.1; se fijan ambos en 7.10.1 (estable). `vitest` 5 choca con `@types/node@20` del frontend; se usa vitest 4.1 para no tocar dependencias ajenas.
+
+### D-036 · Variables de entorno validadas en la primera petición · Por defecto · 2026-11-05
+`src/server/env.ts` valida con zod y falla con un mensaje que nombra cada variable faltante. Al arrancar solo se exigen `DATABASE_URL` y `JWT_SECRET` (≥ 32 caracteres); las de LLM y embeddings las exigen sus módulos en el Corte B. `EMBEDDINGS_DIM` solo acepta 768. Se valida en la primera petición, no al arrancar el servidor (más simple); se mueve a `instrumentation.ts` si hace falta.

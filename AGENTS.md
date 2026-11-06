@@ -31,14 +31,14 @@ Next.js 16 (App Router) + TypeScript · Route Handlers en `src/app/api/v1/**` ·
 
 ## Comandos
 
-Hoy solo existen `npm run dev | build | start | lint`. Lo demás es lo previsto; corrígelo aquí cuando exista:
+Existen `npm run dev | build | start | lint | test` (vitest). Ejecútalos desde WSL (Node vía nvm), no desde Windows. Lo demás es lo previsto; corrígelo aquí cuando exista:
 
 ```bash
 cp .env.example .env.local           # rellenar DATABASE_URL, JWT_SECRET, LLM_*
 psql "$DATABASE_URL" -f db/init/001_schema.sql   # una vez por base
-npx prisma db pull && npx prisma generate        # Prisma aún no instalado
+npx prisma db pull && npx prisma generate        # Prisma 7.10.1 instalado; falta configurarlo (Tarea 2)
 npm run dev
-npm run test                         # vitest: aún no instalado
+npm run test                         # vitest
 ```
 
 ## Reglas que no se negocian
