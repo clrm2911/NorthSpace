@@ -43,3 +43,7 @@ next-env.d.ts
 
 # graphify (local knowledge graph)
 graphify-out/
+.neon
+
+# Prisma Client generado (prisma generate)
+src/generated/

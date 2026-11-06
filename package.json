@@ -7,10 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@neon/config": "^1.12.1",
+    "@neon/env": "^2.0.1",
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@vercel/functions": "^3.11.0",
     "bcryptjs": "^3.0.3",
     "dommatrix": "^1.0.0",
     "jose": "^6.2.15",
@@ -19,6 +24,7 @@
     "next": "16.3.4",
     "openai": "^7.15.0",
     "pdf-parse": "^2.4.5",
+    "pg": "^8.23.1",
     "pptx-parser": "^1.0.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -27,6 +33,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
