@@ -1,0 +1,69 @@
+# 04 · Plan y estado
+
+Última actualización: 2026-11-03. **Mantén este archivo al día** al terminar cada tarea.
+
+## Reparto [Decidido, D-010]
+| Quién | Qué |
+|---|---|
+| **César (backend)** | `src/server/**`, `src/app/api/v1/**`, `prisma/**`, `db/**`, docs; despliegue y BD |
+| **Anghely (frontend)** | Pantallas de Espacios, fuentes con sondeo de estado, resultados de generaciones, chat; migra de `/api/*` legacy a `/api/v1` |
+
+Frontend en paralelo contra `openapi.yaml` (mock con Prism [Sin probar]).
+
+## Cronograma [Por defecto] — entrega final ≈ 20-nov
+| Fecha | Corte | Contenido |
+|---|---|---|
+| **vie 6-nov** | A | BD creada y esquema aplicado; auth + espacios + fuentes/ingesta (TXT y PDF) funcionando en local. Primer corte vertical: login → crear Espacio → subir TXT → listar. El chat puede probarse ya con FTS; los embeddings entran en B |
+| **mar 10-nov** | B | Embeddings con Gemini en la ingesta + chat con búsqueda vectorial y respaldo FTS; generaciones (resumen, quiz, flashcards) con citas; script de humo en verde |
+| **jue 12-nov** | C | Desplegado en Vercel con Neon; frontend integrado en lo básico |
+| **13–15 nov** | — | Estabilización, DOCX/PPTX si faltan, pruebas, evaluación con usuarios (SUS, tiempo en tarea) |
+| **16–20 nov** | — | Informe 3 (IEEE) + manual técnico + cronograma |
+
+Las fechas son una estimación mía; no están en la diapositiva del profesor [Pendiente: fechas reales de hitos].
+
+## Lista de recortes (en este orden si hay retraso)
+1. DOCX y PPTX (dejar TXT y PDF).
+2. Si los embeddings se atascan: lanzar solo con FTS (ya probado) y añadir embeddings después; el diseño lo permite sin cambios de esquema.
+3. Persistencia y listado del chat (responder sin guardar historial).
+4. `PATCH /espacios/{id}` (renombrar).
+5. Cuota diaria.
+Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, despliegue.
+
+## Hitos del profesor (referencia)
+| Hito | Contenido | Entrega |
+|---|---|---|
+| 1 | Requerimientos, arquitectura, repo; historias de usuario | C4 o UML + README |
+| 2 | BD montada y backend básico | Código local o demo |
+| 3 | 80 % del software | Despliegue en la nube |
+| 4 | Pruebas, conclusiones, documento final | PDF (Overleaf) + manual técnico |
+
+## Estado actual
+| Área | Estado |
+|---|---|
+| Contrato `openapi.yaml` | Hecho; sintaxis y `$ref` validados con script, **no** con Prism/Swagger. Añadidos 429 y 502 el 2026-11-03 |
+| Esquema SQL v2 | Hecho y **probado** en Postgres 16 + pgvector 0.6.0 (vector 768 coseno, FTS español, cascada, unicidad de correo) |
+| Paquete de contexto | Este |
+| Base en Neon | No creada |
+| Clave de Gemini (Google AI Studio) | No creada |
+| Auth, Espacios, Fuentes/ingesta, Generaciones, Chat | No iniciados |
+| Despliegue | No iniciado |
+| Frontend nuevo | A cargo de Anghely |
+| D2L | Fuera del sprint |
+
+## Frontend previo (repo de Anghely)
+Next.js 16 + React 19 + TS + Tailwind en Vercel. Una sola pantalla sin persistencia; `gpt-4o-mini`; chatbot "Aurora"; modo local sin API key; rutas `/api/generate`, `/api/chat`, `/api/academic`, `/api/institutional/upload`, `/api/env-check`. En transición (lo cambia Anghely; fuera del trabajo de backend). Reutilizables: visor de resultados, chat-bot, extractores (`pdf-parse`, `mammoth`, `jszip`), prompts y esquemas JSON de `openai.ts`. El modo local debe quedar **desactivado** en las pruebas de validación.
+
+## Pendientes y riesgos abiertos
+| # | Tema | Estado |
+|---|---|---|
+| P-01 | Contexto para generaciones sin pregunta | **Resuelto** en D-025 |
+| P-02 | Calidad de la recuperación (embeddings y respaldo FTS) con documentos reales; ¿hace falta umbral de similitud? | Medir y documentar |
+| P-03 | Modelo de Groq vigente; límites gratuitos de Groq y Gemini | [Sin verificar] |
+| P-04 | Extracción de texto con PDFs/PPTX reales | Probar |
+| P-05 | Hosting | **Resuelto**: Vercel + Neon; límites del plan [Sin verificar] |
+| P-06 | Rate limiting | Cubierto por cuota diaria (D-024) |
+| P-07 | Privacidad: fragmentos a dos servicios externos (Groq y Google); Ley 1581/2012; permiso sobre material docente | Pendiente |
+| P-08 | Acceso a D2L (CEDU) | Pendiente; fuera del sprint |
+| P-09 | ORM | **Resuelto**: Prisma (D-013) |
+| P-10 | Límite de subida | **Resuelto**: 4 MB (D-023) |
+| P-11 | Acceso de César al repo de Anghely | **Resuelto**: tiene permiso de escritura |

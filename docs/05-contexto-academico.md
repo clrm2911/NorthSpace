@@ -1,0 +1,36 @@
+# 05 · Contexto académico
+
+Proyecto de grado (Proyecto Final, Ingeniería de Sistemas, Universidad del Norte). **Los agentes no editan el informe**; dejan evidencia y registran decisiones para escribirlo luego sobre lo realmente construido.
+
+## Estrategia [Decidido]
+Construir primero; **cambiar el documento a lo que se lleve** al momento de entregar (decisión de César, 2026-11-03, por urgencia). Informe 2 entregado; fase actual: Informe 3.
+
+## Entregables
+- **Informe 3** (IEEE): título, autores, introducción, problema, justificación, objetivos, metodología, marco teórico, arquitectura (+plus), prototipo, instrumento de evaluación, resultados, conclusiones, bibliografía.
+- **Prototipo** alineado con la arquitectura documentada.
+- **Cronograma de implementación** (el Informe 2 no lo traía).
+- Hito 4: PDF (Overleaf) + manual técnico.
+
+## Diferencias Informe 2 ↔ prototipo (reconciliar en el documento)
+| Informe 2 dice | Prototipo real |
+|---|---|
+| Microservicios contenerizados | Monolito modular en Next.js (D-012, D-018) |
+| Backend "Node / Python" | Route Handlers de Next.js (TypeScript) |
+| VectorDB sin especificar | **PostgreSQL + pgvector** con embeddings de Gemini y búsqueda de texto completo como respaldo (D-032, D-033) |
+| Sincronización con D2L (Valence, webhooks) | Carga manual funcional; D2L como trabajo futuro |
+| Gamificación, analítica, podcasts | Fuera del MVP |
+| 3 sprints de 3 semanas | Sprint de urgencia en ≈ 2.5 semanas con cortes A/B/C |
+| LLM sin nombrar | Groq (modelo por fijar); embeddings con Gemini `gemini-embedding-001` |
+| "Garantiza respuestas libres de alucinaciones" | Redactar como "mitiga" y medirlo |
+
+## Evidencia a recolectar durante el desarrollo
+- Decisiones con fecha (`decisiones.md`) y capturas del prototipo por corte.
+- Pruebas reproducibles: tiempos de ingesta/generación/chat, aislamiento entre usuarios (404), validación de archivos (413/415), 409 sin fuentes, cascada, citas válidas. El script `scripts/smoke.sh` es parte de la evidencia.
+- **Calidad del RAG:** % de citas que realmente respaldan lo dicho (revisión manual de una muestra) y casos de respuesta sin respaldo. Comparar, si hay tiempo, vectorial frente a FTS con las mismas preguntas: es buen material para resultados. Limitación a declarar: archivos de máximo 4 MB.
+- Instrumento con usuarios: SUS para usabilidad; tiempo en tarea y utilidad percibida con medición propia (SUS/ISO 25010 no miden ahorro de tiempo ni autonomía). Fijar el modo con IA, no el local.
+
+## Deuda documental (hallazgos de la revisión del Informe 2)
+Falta cronograma; metodología no cuadra con el plazo; arquitectura solo lógica (faltan diagrama físico, modelo de datos, RF/RNF, historias de usuario, C4/UML: ya hay insumos en `01` y `02`); problema/justificación sin citas (una referencia por nodo del árbol); marco teórico con antecedentes superficiales y sin brecha frente a NotebookLM; hipótesis no medibles; metodología sin enfoque/muestra/instrumentos; formato con citas autor-año en vez de IEEE numéricas; referencias por verificar con DOI.
+
+## Feedback del profesor al Informe 2
+Bien: título, introducción, justificación, objetivos, marco teórico. Mejorar: problema (referencia por nodo) y arquitectura (qué se implementa, fuentes de datos, conexión/interoperabilidad, diagrama del paisaje), alineada con el prototipo.

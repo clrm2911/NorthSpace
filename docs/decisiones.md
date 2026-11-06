@@ -1,0 +1,112 @@
+# Registro de decisiones
+
+Agrega entradas **al final**, con fecha y siguiente ID. Estados: **Decidido** (lo eligió César), **Por defecto** (detalle de implementación elegido por Claude y aceptado como fijo; no se reabre salvo que César lo vete), **Reemplazada** (indica por cuál). No borres entradas; marca las obsoletas.
+
+Formato: `D-NNN · título · estado · fecha` → decisión, motivo, alternativas, costo aceptado.
+
+---
+
+### D-001 · Nombre "Espacios" · Decidido · 2026-11-02
+Se usa "Espacio" en vez de "cuaderno" (identidad propia, cercanía con Brightspace).
+
+### D-002 · Alcance del MVP · Decidido · 2026-11-02
+Auth, Espacios, fuentes con ingesta, generación con RAG citando fuentes, chat anclado, persistencia. Fuera: conector D2L real, gamificación, analítica, podcasts. Ver `00-vision-y-alcance.md`.
+
+### D-003 · LLM: Groq · Decidido · 2026-11-02
+Gratuito para el MVP. Costo: límites del nivel gratuito sin medir; modelo sin fijar. Refinada por D-022 (cómo se conecta).
+
+### D-004 · Embeddings locales de 384 dimensiones · **Reemplazada por D-032** · 2026-11-03
+Un modelo local no cabe en funciones serverless de Vercel. Se mantienen los embeddings, pero vía API (Gemini).
+
+### D-005 · Persistir las generaciones · Decidido · 2026-11-02
+
+### D-006 · Borrado en cascada · Decidido · 2026-11-02
+Borrar un Espacio elimina fuentes, fragmentos, generaciones y chat. (Ya no hay archivos originales: ver D-020.)
+
+### D-007 · Un solo token de acceso, sin refresh · Decidido · 2026-11-02
+JWT de 24 h. Implementación en D-029.
+
+### D-008 · Sin streaming · Decidido · 2026-11-02
+
+### D-009 · Límite de 20 MB por archivo · **Reemplazada por D-023** · 2026-11-02
+César eligió 20 MB (se había sugerido 50). Vercel limita el cuerpo de la petición a 4.5 MB: ver D-023.
+
+### D-010 · Reparto backend/frontend · Decidido · 2026-11-02
+César: backend. Anghely: frontend. (Ahora en el mismo repo: D-028.)
+
+### D-011 · Contrato OpenAPI v1 · Decidido · 2026-11-02
+Compartido con el frontend. Cambios solo aditivos y registrados aquí. 2026-11-03: añadidas respuestas 429 `CUOTA_DIARIA` y 502 `ERROR_LLM`, y una nota sobre el tamaño de subida y la ingesta (todo aditivo; el frontend debe manejar 429 y 502).
+
+### D-012 · Monolito modular, sin microservicios · Decidido de facto · 2026-11-03
+Sigue en pie (ahora dentro de Next.js). Contradice el Informe 2 (microservicios): reconciliar en el documento.
+
+### D-013 · ORM: Prisma + SQL crudo donde haga falta · Decidido · 2026-11-03
+César: "Solo Prisma" (único ORM que conoce). SQL crudo (`$queryRaw`) para la búsqueda de texto completo. Costo aceptado: Prisma no modela `tsvector`.
+
+### D-014 · Ingesta en el mismo proceso, sin Redis ni colas · **Reemplazada por D-021** (se mantiene la idea, cambia el mecanismo) · 2026-11-03
+
+### D-015 · Archivos en disco local · **Reemplazada por D-020** · 2026-11-03
+
+### D-016 · SQL como fuente de verdad; `espacio_id` denormalizado; sin índice HNSW · Decidido · 2026-11-03
+Se mantiene. Filtrando por espacio, la búsqueda vectorial exacta basta a escala de MVP.
+
+### D-017 · D2L: interfaz + mock; carga manual funcional · **Aplazada** · 2026-11-03
+Fuera del sprint. Solo se documenta como trabajo futuro. D2L real depende del aval de CEDU.
+
+---
+
+## Cierre de planeación 2026-11-03 (sprint de urgencia)
+
+### D-018 · Ampliar la app Next.js de Anghely con `/api/v1` en el mismo repo · **Decidido** · 2026-11-03
+Un solo repo y un solo despliegue en Vercel; sin CORS ni segundo servicio. Reemplaza el plan de NestJS separado. Alternativa: backend aparte (más limpio para el informe, más tiempo). Costo: acoplamiento de repos y de despliegue; César aprende Route Handlers de Next.js. César confirmó que tiene permiso de escritura en el repo.
+
+### D-019 · Búsqueda de texto completo de Postgres (`spanish`) · **Reemplazada por D-032/D-033** (queda como respaldo) · 2026-11-03
+Motivo: elimina el modelo local, pgvector y el re-embebido; suficiente para un MVP. Probado en Postgres 16: consulta OR sobre texto con acentos y variantes morfológicas ("optimiza" → "optimización"); una pregunta solo de palabras vacías produce consulta vacía (hay que usar el respaldo de D-025). César prefirió embeddings por calidad; el FTS se conserva como respaldo (D-033).
+
+### D-020 · No se guardan los archivos originales; solo texto fragmentado · Por defecto · 2026-11-03
+Sin bucket ni disco. Costo: no se puede re-procesar ni descargar el original; una mejora de extracción exige re-subir. Beneficio de privacidad: menos datos retenidos.
+
+### D-021 · Ingesta síncrona dentro de la request de subida · Por defecto · 2026-11-03
+`maxDuration` ≈ 60 s. Hobby permite hasta 300 s con Fluid compute (visto en documentación de Vercel; confirmar en el proyecto). La respuesta es 202 con el estado final (normalmente `listo`); el contrato admite también `procesando`. Fuentes en `procesando` más de ~3 min se tratan como `error` al listar. Alternativa: cola (Redis/BullMQ), descartada por tiempo.
+
+### D-022 · LLM mediante el SDK `openai` con `baseURL` configurable apuntando a Groq · Por defecto · 2026-11-03
+Una sola dependencia, cambiar de proveedor = cambiar variables. `LLM_BASE_URL` esperado `https://api.groq.com/openai/v1` (visto en código de terceros; confirmar en la documentación de Groq **[Sin verificar]**). `LLM_MODEL` sin fijar **[Sin verificar]**.
+
+### D-023 · Límite de subida de 4 MB (`MAX_UPLOAD_MB=4`) · **Decidido** · 2026-11-03
+Vercel rechaza cuerpos de petición mayores a 4.5 MB (error 413 de plataforma, no JSON). Con el despliegue en Vercel, 20 MB no es posible subiendo el archivo a la función. Valor por defecto propuesto: **4 MB** en Vercel, 20 MB si se aloja en otro sitio (Docker en Render/Railway/Fly, **[Sin verificar]** planes). Alternativas: (a) 4 MB y documentarlo como limitación del MVP; (b) alojar la app en un host de contenedores; (c) subida directa a almacenamiento (Vercel Blob) y procesamiento posterior, más trabajo. César eligió (a): 4 MB, declarado como limitación del MVP. Reemplaza el valor de D-009. El contrato dice "máximo 20 MB" pero aclara que el límite efectivo lo fija el servidor.
+
+### D-024 · Cuota diaria por usuario contada en BD, respuesta 429 `CUOTA_DIARIA` · Por defecto · 2026-11-03
+Sustituye el rate limit en memoria (inútil en serverless). Se cuenta con `generaciones` y mensajes `user` del día, sin tabla nueva. Límites por variables (`GEN_DAILY_LIMIT`, `CHAT_DAILY_LIMIT`). Primer recorte si falta tiempo.
+
+### D-025 · Selección de contexto (cierra P-01) · Por defecto · 2026-11-03
+- **Generaciones (sin pregunta):** todos los fragmentos de fuentes `listo` en orden hasta `CONTEXT_MAX_CHARS` (por defecto 24000, ajustar a los límites de Groq); si excede, muestreo uniforme entre fuentes.
+- **Chat:** búsqueda vectorial (D-032), top 6; si falla, FTS (D-033); si tampoco hay coincidencias, primeros fragmentos por `orden`; si tampoco hay evidencia, responder "no encontré eso en tus fuentes" sin citas.
+- Prompts rotulados S1, S2… (generación) y C1… (chat), mapeados a `fuenteId` en el servidor; el modelo nunca inventa IDs. Salida JSON validada con zod, un reintento, y se descartan ítems con etiqueta inválida.
+
+### D-026 · Estrategia de entrega: corte vertical delgado primero · Por defecto · 2026-11-03
+Login → crear Espacio → subir TXT/PDF → generar resumen, de punta a punta y desplegado, antes de ampliar. Lista de recortes ordenada en `04-plan-y-estado.md`.
+
+### D-027 · Fuera del sprint · Decidido · 2026-11-03
+Conector D2L real, gamificación, analítica, podcasts, streaming, OCR, refresh token.
+
+### D-028 · Propiedad de rutas en el repo compartido · Por defecto · 2026-11-03
+Ver `AGENTS.md`. Las rutas exactas de `src/` están **sin verificar**: el agente explora primero.
+
+### D-029 · Auth: bcryptjs + JWT con `jose`, 24 h · Por defecto · 2026-11-03
+`bcryptjs` (JS puro, sin compilación nativa en serverless). Secreto en `JWT_SECRET`.
+
+### D-030 · Hosting: Vercel + Neon · Decidido · 2026-11-03
+Neon incluye pgvector en todos sus planes (documentación oficial). **[Sin verificar]** límites del plan gratuito. Neon cierra conexiones inactivas y usa pooling: usar la URL con pooler para la app y la directa para ejecutar el SQL de esquema.
+
+### D-031 · TDD mínimo con vitest en funciones puras · Por defecto · 2026-11-03
+
+## Cierre definitivo 2026-11-03 (respuestas de César)
+
+### D-032 · Embeddings con Gemini `gemini-embedding-001`, 768 dimensiones, en pgvector (Neon) · Decidido · 2026-11-03
+César eligió embeddings sobre FTS y Gemini como proveedor. Datos vistos en fuentes oficiales: Neon trae pgvector en todos sus planes (`CREATE EXTENSION vector`); `gemini-embedding-001` tiene nivel gratuito, más de 100 idiomas, 2048 tokens de entrada, salida por defecto de 3072 dimensiones reducible a 768. Groq no ofrece embeddings (documentación de terceros). Distancia coseno (`<=>`), que no exige normalizar los vectores reducidos. **[Sin verificar]** límites del nivel gratuito de Gemini y la forma exacta del SDK/REST. Variables: `EMBEDDINGS_API_KEY`, `EMBEDDINGS_MODEL`, `EMBEDDINGS_DIM=768`. Costo aceptado: una clave y un proveedor más, y ~2-3 días.
+
+### D-033 · FTS como respaldo de la búsqueda vectorial · Decidido · 2026-11-03
+Si el embedding de la pregunta falla o el fragmento no tiene embedding, se usa la búsqueda de texto completo (ya probada). Si el embedding falla en la ingesta, el fragmento se guarda con `embedding = NULL` y la fuente queda `listo`. Así un fallo de Gemini no tumba la demo.
+
+### D-034 · Planeación cerrada · Decidido · 2026-11-03
+No se reabren decisiones salvo bloqueo real (algo que no funcione); en ese caso se usa la lista de recortes y se registra aquí.
