@@ -1,19 +1,24 @@
 import { z } from "zod";
 
-// Variables vacías (`LLM_MODEL=`) cuentan como ausentes.
-const opt = <T extends z.ZodType>(schema: T) => z.preprocess((v) => (v === "" ? undefined : v), schema);
+// Sin espacios alrededor (`LLM_MODEL= x`); vacías (`LLM_MODEL=`) cuentan como ausentes.
+const opt = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((v) => {
+    const s = typeof v === "string" ? v.trim() : v;
+    return s === "" ? undefined : s;
+  }, schema);
 
 const schema = z.object({
   DATABASE_URL: opt(z.string()),
   JWT_SECRET: opt(z.string().min(32, "debe tener al menos 32 caracteres")),
   // LLM y embeddings se exigen en sus propios módulos (Corte B), no al arrancar.
-  LLM_BASE_URL: opt(z.string().optional()),
+  LLM_BASE_URL: opt(z.string().default("https://api.groq.com/openai/v1")), // verificado en la doc de Groq (D-040)
   LLM_API_KEY: opt(z.string().optional()),
   LLM_MODEL: opt(z.string().optional()),
   EMBEDDINGS_API_KEY: opt(z.string().optional()),
   EMBEDDINGS_MODEL: opt(z.string().default("gemini-embedding-001")),
   EMBEDDINGS_DIM: opt(z.coerce.number().pipe(z.literal(768)).default(768)),
-  CONTEXT_MAX_CHARS: opt(z.coerce.number().int().positive().default(24000)),
+  // 12000 car. ≈ 3-4k tokens: cabe en los 8000 tokens/min del plan de Groq con la respuesta (D-040).
+  CONTEXT_MAX_CHARS: opt(z.coerce.number().int().positive().default(12000)),
   MAX_UPLOAD_MB: opt(z.coerce.number().positive().default(4)),
   GEN_DAILY_LIMIT: opt(z.coerce.number().int().positive().default(30)),
   CHAT_DAILY_LIMIT: opt(z.coerce.number().int().positive().default(100)),
