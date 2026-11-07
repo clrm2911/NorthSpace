@@ -45,7 +45,7 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Paquete de contexto | Este |
 | Base en Neon | **Creada** (2026-11-06): Postgres 18.6 + pgvector 0.8.6, esquema 001 aplicado, Prisma 7 conectado (D-037) |
 | Clave de Gemini (Google AI Studio) | No creada |
-| Corte A | Tareas 0-4 hechas (dependencias, vitest, entorno; capa HTTP; BD; auth y espacios verificados con curl). Siguen 5-6 (`docs/superpowers/plans/2026-11-05-corte-a.md`) |
+| Corte A | Tareas 0-5 hechas (dependencias, vitest, entorno; capa HTTP; BD; auth, espacios y fuentes TXT/PDF verificados con curl). Sigue 6 (smoke.sh) (`docs/superpowers/plans/2026-11-05-corte-a.md`) |
 | Generaciones, Chat | No iniciados (Corte B) |
 | Despliegue | No iniciado |
 | Frontend nuevo | A cargo de Anghely |
@@ -58,9 +58,9 @@ Next.js 16 + React 19 + TS + Tailwind en Vercel. Una sola pantalla sin persisten
 | # | Tema | Estado |
 |---|---|---|
 | P-01 | Contexto para generaciones sin pregunta | **Resuelto** en D-025 |
-| P-02 | Calidad de la recuperación (embeddings y respaldo FTS) con documentos reales; ¿hace falta umbral de similitud? | Medir y documentar |
+| P-02 | Calidad de la recuperación (embeddings y respaldo FTS) con documentos reales; ¿hace falta umbral de similitud? Ojo: en FTS `spanish`, "más" es palabra vacía pero "mas" (sin tilde) no, así que una consulta AND con "mas" no encuentra nada; usar OR (como prevé la spec) | Medir y documentar |
 | P-03 | Modelo de Groq vigente; límites gratuitos de Groq y Gemini | [Sin verificar] |
-| P-04 | Extracción de texto con PDFs/PPTX reales | Probar |
+| P-04 | Extracción de texto con PDFs/PPTX reales | PDF generado de 3 páginas: OK (texto, tildes y página por fragmento). Falta probar PDFs reales de la universidad |
 | P-05 | Hosting | **Resuelto**: Vercel + Neon; límites del plan [Sin verificar] |
 | P-06 | Rate limiting | Cubierto por cuota diaria (D-024) |
 | P-07 | Privacidad: fragmentos a dos servicios externos (Groq y Google); Ley 1581/2012; permiso sobre material docente | Pendiente |

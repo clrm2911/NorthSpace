@@ -124,3 +124,12 @@ Prisma 7 exige un adaptador de driver. La app usa `pg` (Pool sobre la URL con po
 
 ### D-038 · Detalles de auth · Por defecto · 2026-11-07
 Login busca el correo con `mode: insensitive` de Prisma y luego filtra por igualdad exacta en minúsculas (Prisma puede usar ILIKE, donde `_` y `%` son comodines). Si el correo no existe se compara igual contra un hash ficticio, para no revelar por tiempo qué correos están registrados. El 409 de correo repetido sale del índice `users_email_lower_uidx` (Prisma lo reporta como P2002). bcryptjs con costo 10. Los mensajes de validación de zod salen en español (`z.config(z.locales.es())` en `http/validate.ts`, pedido por César 2026-11-07).
+
+### D-039 · Detalles de la ingesta (Corte A) · Por defecto · 2026-11-07
+- `pdf-parse` en `serverExternalPackages` (`next.config.ts`, archivo compartido): empaquetado por Next, pdfjs pierde su `pdf.worker.mjs` y toda extracción de PDF falla. Así carga desde `node_modules`. No hizo falta el polyfill de `DOMMatrix` del legacy.
+- Fragmentos por página en PDF (`metadata = {pagina}`), sin cruzar páginas, para que la cita conserve la página. TXT sin metadata.
+- Inserción de fragmentos con un solo `INSERT … SELECT FROM unnest(...)` crudo por fuente (`embedding` es `Unsupported` en Prisma; el Corte B añade esa columna aquí). Los fragmentos se guardan con `embedding = NULL` (D-033).
+- DOCX y PPTX: 415 `TIPO_NO_SOPORTADO` ("por ahora solo PDF y TXT") antes de crear la fila, hasta aplicar o descartar el recorte #1.
+- Se rechaza por `Content-Length` antes de leer el cuerpo si ya excede `MAX_UPLOAD_MB`; además se valida el tamaño real del archivo.
+- La regla de "procesando > 3 min → error" se aplica al listar fuentes (`GET /espacios/{id}/fuentes`, el que sondea el frontend), no en el detalle del espacio.
+- Error inesperado en la ingesta → fuente `error` con mensaje genérico; el detalle va al log del servidor.
