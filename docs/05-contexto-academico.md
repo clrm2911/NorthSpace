@@ -27,6 +27,7 @@ Construir primero; **cambiar el documento a lo que se lleve** al momento de entr
 - Decisiones con fecha (`decisiones.md`) y capturas del prototipo por corte.
 - Pruebas reproducibles: tiempos de ingesta/generación/chat, aislamiento entre usuarios (404), validación de archivos (413/415), 409 sin fuentes, cascada, citas válidas. El script `scripts/smoke.sh` es parte de la evidencia.
 - **Calidad del RAG:** % de citas que realmente respaldan lo dicho (revisión manual de una muestra) y casos de respuesta sin respaldo. Comparar, si hay tiempo, vectorial frente a FTS con las mismas preguntas: es buen material para resultados. Limitación a declarar: archivos de máximo 4 MB.
+- **Corte A (2026-11-07) — insumo para el Hito 2 (BD montada y backend básico):** Postgres 18.6 + pgvector 0.8.6 en Neon con el esquema 001; API v1 de auth, espacios y fuentes (TXT/PDF con fragmentación por página). 54 pruebas unitarias (vitest) y `scripts/smoke.sh` con 25 verificaciones en verde: registro/login, 409 por correo repetido sin distinguir mayúsculas, 401, aislamiento entre usuarios (404 en lectura, edición, subida y borrado), 400/413/415, PDF sin texto → `error`, cascada al borrar. Pendiente medir tiempos de ingesta con documentos reales.
 - Instrumento con usuarios: SUS para usabilidad; tiempo en tarea y utilidad percibida con medición propia (SUS/ISO 25010 no miden ahorro de tiempo ni autonomía). Fijar el modo con IA, no el local.
 
 ## Deuda documental (hallazgos de la revisión del Informe 2)

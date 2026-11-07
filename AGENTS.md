@@ -31,15 +31,18 @@ Next.js 16 (App Router) + TypeScript · Route Handlers en `src/app/api/v1/**` ·
 
 ## Comandos
 
-Existen `npm run dev | build | start | lint | test` (vitest). Ejecútalos desde WSL (Node vía nvm), no desde Windows. Lo demás es lo previsto; corrígelo aquí cuando exista:
+Ejecútalos desde WSL (Node 24 vía nvm), no desde Windows.
 
 ```bash
-cp .env.example .env.local           # rellenar DATABASE_URL, JWT_SECRET, LLM_*
-psql "$DATABASE_URL" -f db/init/001_schema.sql   # una vez por base
+cp .env.example .env.local           # o `neon env pull`; añadir JWT_SECRET (≥ 32 caracteres)
+psql "$DATABASE_URL_UNPOOLED" -f db/init/001_schema.sql   # una vez por base (ya aplicado en Neon)
 npx prisma db pull && npx prisma generate        # usa DATABASE_URL_UNPOOLED; generate también corre en postinstall
-npm run dev
-npm run test                         # vitest
+npm run dev                          # http://localhost:3000
+npm run test                         # vitest: funciones puras
+npx eslint src/server src/app/api/v1 # lint del backend (el lint global falla por código legacy)
+scripts/smoke.sh [URL base]          # curl contra el API v1; por defecto http://localhost:3000/api/v1
 ```
+`npx tsc --noEmit` y `next build` fallan por un import roto en el legacy `src/app/api/chat/route.ts` (`@/lib/study-generator`), que es de Anghely.
 
 ## Reglas que no se negocian
 

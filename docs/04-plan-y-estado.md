@@ -45,7 +45,7 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Paquete de contexto | Este |
 | Base en Neon | **Creada** (2026-11-06): Postgres 18.6 + pgvector 0.8.6, esquema 001 aplicado, Prisma 7 conectado (D-037) |
 | Clave de Gemini (Google AI Studio) | No creada |
-| Corte A | Tareas 0-5 hechas (dependencias, vitest, entorno; capa HTTP; BD; auth, espacios y fuentes TXT/PDF verificados con curl). Sigue 6 (smoke.sh) (`docs/superpowers/plans/2026-11-05-corte-a.md`) |
+| Corte A | **Terminado 2026-11-07** (meta era 6-nov): auth, espacios, fuentes TXT/PDF; 54 pruebas y `scripts/smoke.sh` (25 verificaciones) en verde. Recortado por ahora: DOCX/PPTX (415). Plan: `docs/superpowers/plans/2026-11-05-corte-a.md` |
 | Generaciones, Chat | No iniciados (Corte B) |
 | Despliegue | No iniciado |
 | Frontend nuevo | A cargo de Anghely |
