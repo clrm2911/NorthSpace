@@ -1,4 +1,5 @@
 import { db } from "@/server/db/prisma";
+import { embedDocuments, toVectorLiteral } from "@/server/embeddings/client";
 import { toFuenteDto } from "@/server/espacios/dto";
 import { env } from "@/server/env";
 import { AppError } from "@/server/http/errors";
@@ -19,13 +20,17 @@ async function exigirEspacio(userId: string, espacioId: string) {
 
 const tocarEspacio = (espacioId: string) => db().espacios.update({ where: { id: espacioId }, data: { updated_at: new Date() } });
 
-// Una sola sentencia por fuente. SQL crudo porque `embedding` es Unsupported en Prisma (el Corte B lo añade aquí).
+// Una sola sentencia por fuente. SQL crudo porque `embedding` es Unsupported en Prisma.
+// Si Gemini falla, el embedding queda NULL y la fuente igual queda `listo`: la cubre el FTS (D-033).
 async function insertarFragmentos(fuenteId: string, espacioId: string, frags: Fragmento[]) {
+  const vectores = await embedDocuments(frags.map((f) => f.contenido));
+  const embeddings = vectores.map((v) => (v ? toVectorLiteral(v) : null));
   await db().$executeRaw`
-    INSERT INTO fragmentos (fuente_id, espacio_id, orden, contenido, metadata)
-    SELECT ${fuenteId}::uuid, ${espacioId}::uuid, f.orden, f.contenido, f.metadata::jsonb
-    FROM unnest(${frags.map((f) => f.orden)}::int[], ${frags.map((f) => f.contenido)}::text[], ${frags.map((f) => JSON.stringify(f.metadata))}::text[])
-      AS f(orden, contenido, metadata)`;
+    INSERT INTO fragmentos (fuente_id, espacio_id, orden, contenido, metadata, embedding)
+    SELECT ${fuenteId}::uuid, ${espacioId}::uuid, f.orden, f.contenido, f.metadata::jsonb, f.embedding::vector
+    FROM unnest(${frags.map((f) => f.orden)}::int[], ${frags.map((f) => f.contenido)}::text[],
+                ${frags.map((f) => JSON.stringify(f.metadata))}::text[], ${embeddings}::text[])
+      AS f(orden, contenido, metadata, embedding)`;
 }
 
 // Rechaza antes de leer el cuerpo cuando el tamaño declarado ya excede el límite.

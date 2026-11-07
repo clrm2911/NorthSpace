@@ -44,9 +44,9 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Esquema SQL v2 | Hecho y **probado** en Postgres 16 + pgvector 0.6.0 (vector 768 coseno, FTS español, cascada, unicidad de correo) |
 | Paquete de contexto | Este |
 | Base en Neon | **Creada** (2026-11-06): Postgres 18.6 + pgvector 0.8.6, esquema 001 aplicado, Prisma 7 conectado (D-037) |
-| Clave de Gemini (Google AI Studio) | No creada |
+| Claves de Groq y Gemini | Creadas y verificadas (D-040, D-041). Gemini en Free Tier: 100 embeddings/min por proyecto |
 | Corte A | **Terminado 2026-11-07** (meta era 6-nov): auth, espacios, fuentes TXT/PDF; 54 pruebas y `scripts/smoke.sh` (25 verificaciones) en verde. Recortado por ahora: DOCX/PPTX (415). Plan: `docs/superpowers/plans/2026-11-05-corte-a.md` |
-| Generaciones, Chat | No iniciados (Corte B) |
+| Corte B | En curso. B0 (proveedores) y B1 (embeddings en la ingesta) hechos 2026-11-07. Plan: `docs/superpowers/plans/2026-11-07-corte-b.md` |
 | Despliegue | No iniciado |
 | Frontend nuevo | A cargo de Anghely |
 | D2L | Fuera del sprint |
@@ -59,7 +59,7 @@ Next.js 16 + React 19 + TS + Tailwind en Vercel. Una sola pantalla sin persisten
 |---|---|---|
 | P-01 | Contexto para generaciones sin pregunta | **Resuelto** en D-025 |
 | P-02 | Calidad de la recuperación (embeddings y respaldo FTS) con documentos reales; ¿hace falta umbral de similitud? Ojo: en FTS `spanish`, "más" es palabra vacía pero "mas" (sin tilde) no, así que una consulta AND con "mas" no encuentra nada; usar OR (como prevé la spec) | Medir y documentar |
-| P-03 | Modelo de Groq vigente; límites gratuitos de Groq y Gemini | [Sin verificar] |
+| P-03 | Modelo de Groq vigente; límites gratuitos de Groq y Gemini | Groq: verificado (D-040). Gemini: 100/min verificado (D-041); límite diario [Sin verificar] |
 | P-04 | Extracción de texto con PDFs/PPTX reales | PDF generado de 3 páginas: OK (texto, tildes y página por fragmento). Falta probar PDFs reales de la universidad |
 | P-05 | Hosting | **Resuelto**: Vercel + Neon; límites del plan [Sin verificar] |
 | P-06 | Rate limiting | Cubierto por cuota diaria (D-024) |
@@ -68,3 +68,4 @@ Next.js 16 + React 19 + TS + Tailwind en Vercel. Una sola pantalla sin persisten
 | P-09 | ORM | **Resuelto**: Prisma (D-013) |
 | P-10 | Límite de subida | **Resuelto**: 4 MB (D-023) |
 | P-11 | Acceso de César al repo de Anghely | **Resuelto**: tiene permiso de escritura |
+| P-12 | Cuota de Gemini (100 textos/min por proyecto) frente a archivos de más de ~100 fragmentos y a varios usuarios a la vez | Pendiente de decisión de César: rellenar después con un script, reintentar dentro de la subida o vincular facturación |

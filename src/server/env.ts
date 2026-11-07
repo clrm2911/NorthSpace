@@ -41,3 +41,8 @@ let cached: Env | undefined;
 export function env(): Env {
   return (cached ??= parseEnv(process.env));
 }
+
+// Solo para pruebas que cambian variables con vi.stubEnv.
+export function resetEnv() {
+  cached = undefined;
+}
