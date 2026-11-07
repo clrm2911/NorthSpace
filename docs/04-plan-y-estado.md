@@ -45,7 +45,7 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Paquete de contexto | Este |
 | Base en Neon | **Creada** (2026-11-06): Postgres 18.6 + pgvector 0.8.6, esquema 001 aplicado, Prisma 7 conectado (D-037) |
 | Clave de Gemini (Google AI Studio) | No creada |
-| Corte A | Tareas 0-3 hechas (dependencias, vitest, entorno; capa HTTP; BD; auth verificada con curl). Siguen 4-6 (`docs/superpowers/plans/2026-11-05-corte-a.md`) |
+| Corte A | Tareas 0-4 hechas (dependencias, vitest, entorno; capa HTTP; BD; auth y espacios verificados con curl). Siguen 5-6 (`docs/superpowers/plans/2026-11-05-corte-a.md`) |
 | Generaciones, Chat | No iniciados (Corte B) |
 | Despliegue | No iniciado |
 | Frontend nuevo | A cargo de Anghely |

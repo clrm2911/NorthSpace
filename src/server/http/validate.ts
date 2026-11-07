@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { AppError } from "./errors";
 
+// Mensajes de validación en español para el frontend (global para todo zod).
+z.config(z.locales.es());
+
 export async function parseBody<T>(req: Request, schema: z.ZodType<T>): Promise<T> {
   let raw: unknown;
   try {

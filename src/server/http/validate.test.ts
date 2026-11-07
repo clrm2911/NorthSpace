@@ -27,6 +27,12 @@ describe("parseBody", () => {
     expect(e).toMatchObject({ status: 400, codigo: "VALIDACION" });
     expect(e.mensaje).toContain("nombre");
   });
+
+  it("los mensajes de validación salen en español", async () => {
+    const e = await codigoDe(parseBody(post('{"nombre":""}'), schema));
+    expect(e.mensaje).not.toMatch(/Too small|expected/i);
+    expect(e.mensaje).toMatch(/demasiado|esperaba/i);
+  });
 });
 
 describe("parseId", () => {
