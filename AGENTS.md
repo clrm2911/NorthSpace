@@ -36,7 +36,7 @@ Existen `npm run dev | build | start | lint | test` (vitest). Ejecútalos desde 
 ```bash
 cp .env.example .env.local           # rellenar DATABASE_URL, JWT_SECRET, LLM_*
 psql "$DATABASE_URL" -f db/init/001_schema.sql   # una vez por base
-npx prisma db pull && npx prisma generate        # Prisma 7.10.1 instalado; falta configurarlo (Tarea 2)
+npx prisma db pull && npx prisma generate        # usa DATABASE_URL_UNPOOLED; generate también corre en postinstall
 npm run dev
 npm run test                         # vitest
 ```

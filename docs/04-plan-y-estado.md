@@ -1,6 +1,6 @@
 # 04 · Plan y estado
 
-Última actualización: 2026-11-03. **Mantén este archivo al día** al terminar cada tarea.
+Última actualización: 2026-11-06. **Mantén este archivo al día** al terminar cada tarea.
 
 ## Reparto [Decidido, D-010]
 | Quién | Qué |
@@ -43,9 +43,10 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Contrato `openapi.yaml` | Hecho; sintaxis y `$ref` validados con script, **no** con Prism/Swagger. Añadidos 429 y 502 el 2026-11-03 |
 | Esquema SQL v2 | Hecho y **probado** en Postgres 16 + pgvector 0.6.0 (vector 768 coseno, FTS español, cascada, unicidad de correo) |
 | Paquete de contexto | Este |
-| Base en Neon | No creada |
+| Base en Neon | **Creada** (2026-11-06): Postgres 18.6 + pgvector 0.8.6, esquema 001 aplicado, Prisma 7 conectado (D-037) |
 | Clave de Gemini (Google AI Studio) | No creada |
-| Auth, Espacios, Fuentes/ingesta, Generaciones, Chat | No iniciados |
+| Corte A | Tareas 0 y 2 hechas (dependencias, vitest, entorno; BD). Siguen 1, 3-6 (`docs/superpowers/plans/2026-11-05-corte-a.md`) |
+| Generaciones, Chat | No iniciados (Corte B) |
 | Despliegue | No iniciado |
 | Frontend nuevo | A cargo de Anghely |
 | D2L | Fuera del sprint |
