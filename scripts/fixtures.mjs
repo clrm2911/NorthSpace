@@ -1,6 +1,7 @@
-// Archivos de prueba para scripts/smoke.sh, sin dependencias: PDF de 3 páginas (Helvetica, WinAnsi),
-// PDF sin texto, TXT con BOM, archivo de 5 MB y un .exe. Uso: node scripts/fixtures.mjs <dir>
+// Archivos de prueba para scripts/smoke.sh: PDF de 3 páginas (Helvetica, WinAnsi), PDF sin texto, TXT con BOM,
+// DOCX, PPTX de 2 diapositivas (con jszip, ya instalado), archivo de 5 MB y un .exe. Uso: node scripts/fixtures.mjs <dir>
 import { writeFileSync } from "node:fs";
+import JSZip from "jszip";
 
 const dir = process.argv[2];
 if (!dir) throw new Error("Uso: node scripts/fixtures.mjs <dir>");
@@ -77,3 +78,40 @@ writeFileSync(
 );
 writeFileSync(`${dir}/grande.txt`, "a".repeat(5 * 1024 * 1024));
 writeFileSync(`${dir}/programa.exe`, Buffer.from([0x4d, 0x5a, 0x90, 0x00]));
+
+// DOCX y PPTX mínimos válidos. Su contenido no está en los demás archivos, para probar que el chat los cita.
+const zip = async (archivos) => {
+  const z = new JSZip();
+  for (const [ruta, xml] of Object.entries(archivos)) z.file(ruta, `<?xml version="1.0" encoding="UTF-8"?>${xml}`);
+  return z.generateAsync({ type: "nodebuffer" });
+};
+const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+writeFileSync(
+  `${dir}/codigo-intermedio.docx`,
+  await zip({
+    "[Content_Types].xml":
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+    "_rels/.rels":
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+    "word/document.xml": `<w:document ${W}><w:body>${[
+      "Generación de código intermedio",
+      "El código de tres direcciones usa como máximo tres operandos por instrucción, por ejemplo t1 = b * c.",
+      "Las cuádruplas guardan el operador, dos argumentos y el resultado de cada instrucción.",
+    ]
+      .map((t) => `<w:p><w:r><w:t xml:space="preserve">${t}</w:t></w:r></w:p>`)
+      .join("")}</w:body></w:document>`,
+  }),
+);
+const A = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+const diapositiva = (parrafos) =>
+  `<p:sld ${A}><p:cSld><p:spTree><p:sp><p:txBody>${parrafos.map((t) => `<a:p><a:r><a:t>${t}</a:t></a:r></a:p>`).join("")}</p:txBody></p:sp></p:spTree></p:cSld></p:sld>`;
+writeFileSync(
+  `${dir}/semantico.pptx`,
+  await zip({
+    "ppt/slides/slide1.xml": diapositiva(["Análisis semántico", "Tema 4 del curso"]),
+    "ppt/slides/slide2.xml": diapositiva([
+      "Comprobación de tipos",
+      "El analizador semántico verifica que los operandos de cada operador tengan tipos compatibles &amp; aplica coerciones.",
+    ]),
+  }),
+);

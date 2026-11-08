@@ -43,7 +43,6 @@ export async function subir(userId: string, espacioId: string, archivo: File) {
 
   const bytes = new Uint8Array(await archivo.arrayBuffer());
   const tipo = detectarTipo(archivo.name, bytes);
-  if (tipo === "docx" || tipo === "pptx") throw new AppError(415, "TIPO_NO_SOPORTADO", "Por ahora solo se aceptan PDF y TXT");
 
   const fuente = await db().fuentes.create({ data: { espacio_id: espacioId, nombre_archivo: archivo.name, tipo } });
   let final;

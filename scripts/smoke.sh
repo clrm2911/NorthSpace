@@ -73,11 +73,13 @@ upload "$E" "$TA" apuntes.txt; check "subir TXT → listo" 202 estado listo
 upload "$E" "$TA" analisis-lexico.pdf; check "subir PDF → listo" 202 estado listo
 FP=$(campo id)
 upload "$E" "$TA" escaneado.pdf; check "PDF sin texto → error" 202 estado error
+upload "$E" "$TA" codigo-intermedio.docx; check "subir DOCX → listo" 202 estado listo
+upload "$E" "$TA" semantico.pptx; check "subir PPTX → listo" 202 estado listo
 upload "$E" "$TA" programa.exe; check "tipo no soportado → 415" 415 error.codigo TIPO_NO_SOPORTADO
 upload "$E" "$TA" grande.txt; check "archivo > límite → 413" 413 error.codigo ARCHIVO_MUY_GRANDE
 upload "$E" "$TB" apuntes.txt; check "B sube al espacio de A → 404" 404
 req GET "/espacios/$E/fuentes" "$TA"; check "listar fuentes" 200 1.nombreArchivo analisis-lexico.pdf
-req GET "/espacios/$E" "$TA"; check "detalle con fuentes" 200 fuentesCount 3
+req GET "/espacios/$E" "$TA"; check "detalle con fuentes" 200 fuentesCount 5
 
 echo "== Generaciones (Groq real)"
 req GET "/espacios/$E/fuentes" "$TA"
@@ -104,9 +106,13 @@ req POST "/espacios/$E/chat" "$TA" '{"mensaje":"¿Qué hace la recuperación en 
 cumple "  cita la pág. 3 del PDF con su fragmento" 'b.fuentesCitadas.some(c=>c.nombreArchivo==="analisis-lexico.pdf" && c.pagina===3 && /pánico/.test(c.fragmento))'
 req POST "/espacios/$E/chat" "$TA" '{"mensaje":"¿Quién ganó el mundial de fútbol de 2014?"}'; check "pregunta fuera del material → no encontré" 201 contenido "No encontré eso en tus fuentes."
 cumple "  sin citas" 'b.fuentesCitadas.length===0'
+req POST "/espacios/$E/chat" "$TA" '{"mensaje":"¿Qué verifica la comprobación de tipos?"}'; check "pregunta que solo responde el PPTX" 201 rol assistant
+cumple "  cita la diapositiva 2 del PPTX" 'b.fuentesCitadas.some(c=>c.nombreArchivo==="semantico.pptx" && c.pagina===2)'
+req POST "/espacios/$E/chat" "$TA" '{"mensaje":"¿Cuántos operandos usa como máximo el código de tres direcciones?"}'; check "pregunta que solo responde el DOCX" 201 rol assistant
+cumple "  cita el DOCX (sin página)" 'b.fuentesCitadas.some(c=>c.nombreArchivo==="codigo-intermedio.docx" && c.pagina===null)'
 req POST "/espacios/$E/chat" "$TA" '{"mensaje":"   "}'; check "mensaje vacío → 400" 400 error.codigo VALIDACION
 req GET "/espacios/$E/chat" "$TA"; check "historial" 200 0.rol user
-cumple "  4 mensajes en orden user/assistant" 'b.length===4 && b.every((m,i)=>m.rol===(i%2?"assistant":"user"))'
+cumple "  8 mensajes en orden user/assistant" 'b.length===8 && b.every((m,i)=>m.rol===(i%2?"assistant":"user"))'
 req GET "/espacios/$E/chat" "$TB"; check "B lee el chat de A → 404" 404
 req DELETE "/espacios/$E/chat" "$TA"; check "limpiar chat" 204
 req GET "/espacios/$E/chat" "$TA"; cumple "  historial vacío" 'b.length===0'

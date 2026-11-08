@@ -52,6 +52,15 @@ describe("pedirJson", () => {
     expect(crear).toHaveBeenCalledTimes(2);
   });
 
+  it("Groq rechaza la salida del modelo (400 json_validate_failed) → se trata como salida inválida: un reintento", async () => {
+    const rechazo = Object.assign(new Error("400 Failed to validate JSON"), { status: 400, code: "json_validate_failed" });
+    const crear = vi.fn<Crear>().mockRejectedValueOnce(rechazo).mockResolvedValueOnce(resp(JSON.stringify(tarjetas)));
+    expect(await pedirJson(prompt, salida, crear)).toEqual(tarjetas);
+    const siempre = vi.fn<Crear>(async () => Promise.reject(rechazo));
+    expect(await error502(pedirJson(prompt, salida, siempre))).toMatch(/respuesta inválida/);
+    expect(siempre).toHaveBeenCalledTimes(2);
+  });
+
   it("dos salidas inválidas → 502 con mensaje claro", async () => {
     const crear = vi.fn<Crear>(async () => resp("{}"));
     expect(await error502(pedirJson(prompt, salida, crear))).toMatch(/respuesta inválida/);

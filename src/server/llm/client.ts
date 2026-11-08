@@ -49,6 +49,13 @@ async function pedir<T>(
       res = await crear(body);
     } catch (err) {
       if (err instanceof AppError) throw err;
+      // Con JSON estricto, Groq valida la salida del modelo y si no cumple responde 400 json_validate_failed (D-047):
+      // es una salida inválida, no una caída del proveedor.
+      const { status, code } = err as { status?: number; code?: string };
+      if (status === 400 && code === "json_validate_failed") {
+        console.error(`[llm] Groq rechazó la salida del modelo (${nombre}, intento ${intento})`);
+        continue;
+      }
       console.error("[llm] el proveedor falló", err);
       if ((err as { status?: number }).status === 429) throw errorLlm("El servicio de IA está saturado; intenta de nuevo en un minuto");
       throw errorLlm("El servicio de IA no respondió; intenta de nuevo");
