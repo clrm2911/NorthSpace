@@ -1,0 +1,62 @@
+import OpenAI from "openai";
+import type { ChatCompletionCreateParamsNonStreaming } from "openai/resources/chat/completions";
+import { env } from "@/server/env";
+import { AppError } from "@/server/http/errors";
+import type { Salida } from "./schemas";
+
+// Única puerta al LLM (regla 5): Groq con el SDK `openai` y `baseURL` de entorno (D-040).
+export type Prompt = { system: string; user: string };
+export type Crear = (body: ChatCompletionCreateParamsNonStreaming) => Promise<{ choices: { message: { content: string | null } }[] }>;
+
+const errorLlm = (mensaje: string) => new AppError(502, "ERROR_LLM", mensaje);
+const noConfigurado = () => errorLlm("El servicio de IA no está configurado");
+
+let cliente: OpenAI | undefined;
+// Sin reintentos del SDK y 25 s por llamada: dos intentos caben en los 60 s de la función.
+const crearReal: Crear = (body) => {
+  const { LLM_API_KEY, LLM_BASE_URL } = env();
+  if (!LLM_API_KEY) throw noConfigurado();
+  cliente ??= new OpenAI({ apiKey: LLM_API_KEY, baseURL: LLM_BASE_URL, maxRetries: 0, timeout: 25_000 });
+  return cliente.chat.completions.create(body);
+};
+
+function parsear(content: string | null): unknown {
+  try {
+    return JSON.parse(content ?? "");
+  } catch {
+    return null;
+  }
+}
+
+// Un fallo del proveedor → 502 de inmediato (reintentar un 429 solo gasta más cuota).
+// Una salida que no valida → un reintento; si vuelve a fallar → 502.
+export async function pedirJson<T>(prompt: Prompt, salida: Salida<T>, crear: Crear = crearReal): Promise<T> {
+  const model = env().LLM_MODEL;
+  if (!model) throw noConfigurado();
+  const body: ChatCompletionCreateParamsNonStreaming = {
+    model,
+    temperature: 0.2,
+    reasoning_effort: "low",
+    messages: [
+      { role: "system", content: prompt.system },
+      { role: "user", content: prompt.user },
+    ],
+    response_format: { type: "json_schema", json_schema: { name: salida.nombre, strict: true, schema: salida.jsonSchema } },
+  };
+
+  for (let intento = 1; intento <= 2; intento++) {
+    let res;
+    try {
+      res = await crear(body);
+    } catch (err) {
+      if (err instanceof AppError) throw err;
+      console.error("[llm] el proveedor falló", err);
+      if ((err as { status?: number }).status === 429) throw errorLlm("El servicio de IA está saturado; intenta de nuevo en un minuto");
+      throw errorLlm("El servicio de IA no respondió; intenta de nuevo");
+    }
+    const valido = salida.validar(parsear(res.choices[0]?.message.content ?? null));
+    if (valido) return valido;
+    console.error(`[llm] salida inválida (${salida.nombre}, intento ${intento})`);
+  }
+  throw errorLlm("La IA devolvió una respuesta inválida; intenta de nuevo");
+}

@@ -46,7 +46,7 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Base en Neon | **Creada** (2026-11-06): Postgres 18.6 + pgvector 0.8.6, esquema 001 aplicado, Prisma 7 conectado (D-037) |
 | Claves de Groq y Gemini | Creadas y verificadas (D-040, D-041). Gemini en Free Tier: 100 embeddings/min por proyecto |
 | Corte A | **Terminado 2026-11-07** (meta era 6-nov): auth, espacios, fuentes TXT/PDF; 54 pruebas y `scripts/smoke.sh` (25 verificaciones) en verde. Recortado por ahora: DOCX/PPTX (415). Plan: `docs/superpowers/plans/2026-11-05-corte-a.md` |
-| Corte B | En curso. B0 (proveedores), B1 (embeddings en la ingesta) y B2 (recuperación) hechos 2026-11-07. Plan: `docs/superpowers/plans/2026-11-07-corte-b.md` |
+| Corte B | En curso. B0 (proveedores), B1 (embeddings en la ingesta), B2 (recuperación) y B3 (cliente LLM y salidas validadas) hechos 2026-11-07. Plan: `docs/superpowers/plans/2026-11-07-corte-b.md` |
 | Despliegue | No iniciado |
 | Frontend nuevo | A cargo de Anghely |
 | D2L | Fuera del sprint |
