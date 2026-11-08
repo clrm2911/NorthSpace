@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { chat_mensajes } from "@/generated/prisma/client";
 import { db } from "@/server/db/prisma";
+import { exigirCuota } from "@/server/cuota/service";
 import { exigirEspacio } from "@/server/espacios/service";
 import { AppError } from "@/server/http/errors";
 import { pedirTexto } from "@/server/llm/client";
@@ -26,6 +27,7 @@ export async function enviar(userId: string, espacioId: string, mensaje: string)
   await exigirEspacio(userId, espacioId);
   const listas = await db().fuentes.count({ where: { espacio_id: espacioId, estado: "listo" } });
   if (!listas) throw new AppError(409, "SIN_FUENTES_LISTAS", "El espacio no tiene fuentes listas; sube un archivo primero");
+  await exigirCuota(userId, "chat");
 
   const preguntadoEn = new Date();
   const previos = await db().chat_mensajes.findMany({ where: { espacio_id: espacioId }, orderBy: { created_at: "desc" }, take: HISTORIAL });

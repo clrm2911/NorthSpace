@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { generaciones, Prisma } from "@/generated/prisma/client";
 import { db } from "@/server/db/prisma";
 import { env } from "@/server/env";
+import { exigirCuota } from "@/server/cuota/service";
 import { exigirEspacio } from "@/server/espacios/service";
 import { AppError } from "@/server/http/errors";
 import { pedirJson } from "@/server/llm/client";
@@ -34,6 +35,7 @@ export async function generar(userId: string, espacioId: string, input: z.infer<
     orderBy: [{ fuentes: { created_at: "asc" } }, { orden: "asc" }],
   });
   if (!frags.length) throw new AppError(409, "SIN_FUENTES_LISTAS", "El espacio no tiene fuentes listas; sube un archivo primero");
+  await exigirCuota(userId, "generacion");
 
   const { texto, fuentes } = armarContexto(
     frags.map((f) => ({ fuenteId: f.fuente_id, nombreArchivo: f.fuentes.nombre_archivo, orden: f.orden, contenido: f.contenido })),
