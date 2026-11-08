@@ -1,6 +1,7 @@
 import { db } from "@/server/db/prisma";
 import { embedDocuments, toVectorLiteral } from "@/server/embeddings/client";
 import { toFuenteDto } from "@/server/espacios/dto";
+import { exigirEspacio } from "@/server/espacios/service";
 import { env } from "@/server/env";
 import { AppError } from "@/server/http/errors";
 import { fragmentar, type Fragmento } from "./chunk";
@@ -10,13 +11,7 @@ import { detectarTipo } from "./tipo";
 const MIN_CARACTERES = 50;
 const VENCE_MS = 3 * 60 * 1000;
 
-const espacioNoEncontrado = () => new AppError(404, "NO_ENCONTRADO", "El espacio no existe");
 const limiteBytes = () => env().MAX_UPLOAD_MB * 1024 * 1024;
-
-async function exigirEspacio(userId: string, espacioId: string) {
-  const espacio = await db().espacios.findFirst({ where: { id: espacioId, user_id: userId }, select: { id: true } });
-  if (!espacio) throw espacioNoEncontrado();
-}
 
 const tocarEspacio = (espacioId: string) => db().espacios.update({ where: { id: espacioId }, data: { updated_at: new Date() } });
 

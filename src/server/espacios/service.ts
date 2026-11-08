@@ -13,6 +13,11 @@ const conConteo = { _count: { select: { fuentes: true } } } as const;
 const noEncontrado = () => new AppError(404, "NO_ENCONTRADO", "El espacio no existe");
 
 // Toda consulta filtra por user_id: un espacio ajeno es indistinguible de uno inexistente (404).
+export async function exigirEspacio(userId: string, espacioId: string) {
+  const espacio = await db().espacios.findFirst({ where: { id: espacioId, user_id: userId }, select: { id: true } });
+  if (!espacio) throw noEncontrado();
+}
+
 export async function listar(userId: string) {
   const rows = await db().espacios.findMany({ where: { user_id: userId }, orderBy: { updated_at: "desc" }, include: conConteo });
   return rows.map(toEspacioDto);
