@@ -48,11 +48,11 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Corte A | **Terminado 2026-11-07** (meta era 6-nov): auth, espacios, fuentes TXT/PDF; 54 pruebas y `scripts/smoke.sh` (25 verificaciones) en verde. DOCX/PPTX llegaron después (D-047). Plan: `docs/superpowers/plans/2026-11-05-corte-a.md` |
 | Corte B | **Terminado 2026-11-07** (meta era 10-nov): embeddings en la ingesta (+ backfill), recuperación vector → FTS → primeros, generaciones (resumen, quiz, flashcards) y chat con citas, cuota diaria. 133 pruebas y `scripts/smoke.sh` con 51 verificaciones en verde. Plan: `docs/superpowers/plans/2026-11-07-corte-b.md` |
 | Despliegue | No iniciado |
-| Frontend nuevo | A cargo de Anghely |
+| Frontend nuevo | A cargo de César (D-048). Hoy: página provisional; prototipo previo retirado y `next build` en verde |
 | D2L | Fuera del sprint |
 
 ## Frontend previo (repo de Anghely)
-Next.js 16 + React 19 + TS + Tailwind en Vercel. Una sola pantalla sin persistencia; `gpt-4o-mini`; chatbot "Aurora"; modo local sin API key; rutas `/api/generate`, `/api/chat`, `/api/academic`, `/api/institutional/upload`, `/api/env-check`. En transición (lo cambia Anghely; fuera del trabajo de backend). Reutilizables: visor de resultados, chat-bot, extractores (`pdf-parse`, `mammoth`, `jszip`), prompts y esquemas JSON de `openai.ts`. El modo local debe quedar **desactivado** en las pruebas de validación.
+**Retirado el 2026-11-07 (D-048).** Era Next.js 16 + React 19 + TS + Tailwind: una sola pantalla sin persistencia, `gpt-4o-mini`, chatbot "Aurora", rutas `/api/{generate,chat,academic,env-check,institutional/upload}`. Sigue en el historial de git como referencia visual.
 
 ## Pendientes y riesgos abiertos
 | # | Tema | Estado |

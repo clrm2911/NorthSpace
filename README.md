@@ -23,7 +23,8 @@ Variables (detalle en `.env.example`): `DATABASE_URL` (con pooler, la usa la app
 
 ```bash
 npm run test                          # pruebas unitarias (vitest)
-npx eslint src/server src/app/api/v1  # lint del backend
+npx eslint                            # lint
+npx next build                        # build de producción
 scripts/smoke.sh [URL base]           # prueba de humo del API con curl (por defecto http://localhost:3000/api/v1)
 node scripts/backfill-embeddings.mjs  # rellena los embeddings que quedaron pendientes por la cuota de Gemini
 ```
@@ -70,4 +71,4 @@ docs/              visión, arquitectura, modelo de datos, contrato, plan y esta
 
 ## Estado
 
-Backend completo y probado (Cortes A y B; ver [`docs/04-plan-y-estado.md`](docs/04-plan-y-estado.md)). Pendiente: frontend sobre `/api/v1`, retirar el código del prototipo previo (rutas `/api/*` fuera de `v1`; hoy rompe `next build`) y desplegar en Vercel. Decisiones técnicas en [`docs/decisiones.md`](docs/decisiones.md).
+Backend completo y probado (Cortes A y B; ver [`docs/04-plan-y-estado.md`](docs/04-plan-y-estado.md)); `next build` en verde y la prueba de humo pasa también contra el build de producción. Pendiente: frontend sobre `/api/v1` (hoy hay una página provisional) y despliegue en Vercel. Decisiones técnicas en [`docs/decisiones.md`](docs/decisiones.md).

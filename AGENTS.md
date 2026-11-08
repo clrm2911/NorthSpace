@@ -39,11 +39,11 @@ psql "$DATABASE_URL_UNPOOLED" -f db/init/001_schema.sql   # una vez por base (ya
 npx prisma db pull && npx prisma generate        # usa DATABASE_URL_UNPOOLED; generate también corre en postinstall
 npm run dev                          # http://localhost:3000
 npm run test                         # vitest: funciones puras
-npx eslint src/server src/app/api/v1 # lint del backend (el lint global falla por código legacy)
+npx eslint                           # lint de todo el repo
+npx next build                       # build de producción (tsc incluido)
 scripts/smoke.sh [URL base]          # curl contra el API v1 (necesita las claves reales); por defecto http://localhost:3000/api/v1
 node scripts/backfill-embeddings.mjs # rellena embeddings NULL (cuota de Gemini agotada al subir; D-041); se corre una vez y espera solo
 ```
-`npx tsc --noEmit` y `next build` fallan por un import roto en el legacy `src/app/api/chat/route.ts` (`@/lib/study-generator`), pendiente de la limpieza del código previo (D-048).
 
 ## Reglas que no se negocian
 
@@ -51,7 +51,7 @@ node scripts/backfill-embeddings.mjs # rellena embeddings NULL (cuota de Gemini 
 2. **Errores siempre** `{ "error": { "codigo": "...", "mensaje": "..." } }` con los códigos HTTP del contrato. Nunca un stack trace ni HTML al cliente.
 3. **Aislamiento por usuario.** Un recurso ajeno devuelve 404, no 403. Toda consulta filtra por el usuario del token (directo o vía el Espacio).
 4. **RAG estricto.** Generación y chat usan solo fragmentos de las fuentes `listo` del Espacio, nunca el conocimiento general del LLM como fuente. Toda búsqueda filtra por `espacio_id`. Toda cita devuelta debe corresponder a un fragmento que realmente se entregó al modelo.
-5. **Proveedores detrás de un módulo cada uno:** LLM en `src/server/llm/`, embeddings en `src/server/embeddings/`. Nada de importar sus SDK fuera de ahí (excepción: el legacy `src/lib/openai.ts`). Modelos, URL y claves salen de variables de entorno; no los fijes en código.
+5. **Proveedores detrás de un módulo cada uno:** LLM en `src/server/llm/`, embeddings en `src/server/embeddings/`. Nada de importar sus SDK fuera de ahí. Modelos, URL y claves salen de variables de entorno; no los fijes en código.
 6. **Acceso a datos en `src/server/db/` y módulos de dominio.** El SQL crudo (vector y FTS) vive solo en `src/server/rag/` y en la inserción de fragmentos.
 7. **Sin secretos en el repo.** `.env*` en `.gitignore`; solo `.env.example`.
 8. **Esquema:** `db/init/001_schema.sql` es la fuente de verdad. Cambios en archivos nuevos numerados (`002_*.sql`). `prisma db pull` mostrará `embedding` y `contenido_tsv` como `Unsupported`: `contenido_tsv` es generada (nunca se escribe) y `embedding` se escribe solo con SQL crudo. La dimensión 768 es fija: no cambies modelo ni dimensión de embeddings.
@@ -70,10 +70,10 @@ El agente trabaja en **todo el repo** (D-048): backend y frontend. Como siempre,
 |---|---|
 | Backend (hecho, Cortes A y B) | `src/server/**`, `src/app/api/v1/**`, `prisma/**`, `db/**`, `scripts/**` |
 | Frontend | `src/app/**` (excepto `api/**`), `src/components/**`, estilos, `public/**` |
-| Código previo (prototipo de Anghely; se puede cambiar o retirar) | `src/app/api/*` fuera de `v1`, `src/lib/**`, `src/content/**` y las pantallas que los usan |
+| Código previo (prototipo de Anghely) | **Retirado** el 2026-11-07 (D-048); sigue en el historial de git |
 | Documentación | `docs/**`, `openapi.yaml`, `AGENTS.md`, `README.md` |
 
-El frontend nuevo debe usar solo `/api/v1`. Las rutas previas `/api/*` se retiran en cuanto nada dependa de ellas. Los extractores (`pdf-parse`, `mammoth`, `jszip`) ya están en `package.json`: reutilízalos, no dupliques dependencias.
+El frontend nuevo usa solo `/api/v1`. Los extractores (`pdf-parse`, `mammoth`, `jszip`) ya están en `package.json`: reutilízalos, no dupliques dependencias.
 
 ## Mapa de documentación
 
