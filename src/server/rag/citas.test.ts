@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { citarGeneracion } from "./citas";
+import { citarChat, citarGeneracion } from "./citas";
+import type { Recuperado } from "./retrieve";
 
 const fuentes = [
   { etiqueta: "S1", fuenteId: "id-1", nombreArchivo: "uno.pdf" },
@@ -61,5 +62,49 @@ describe("citarGeneracion: resumen", () => {
 
   it("sin citas: se acepta con fuentesCitadas vacías", () => {
     expect(resumen("Texto sin citas.")).toEqual({ contenido: { texto: "Texto sin citas." }, fuentesCitadas: [] });
+  });
+});
+
+describe("citarChat", () => {
+  const frag = (id: string, fuenteId: string, pagina?: number): Recuperado => ({
+    id,
+    fuenteId,
+    orden: 0,
+    contenido: `contenido ${id}`,
+    metadata: pagina ? { pagina } : {},
+    nombreArchivo: `${fuenteId}.pdf`,
+  });
+  const frags = [frag("f1", "a", 3), frag("f2", "b"), frag("f3", "a", 1)];
+
+  it("[Cn] → el fragmento n entregado, con página (o null) y su texto; únicos en orden de aparición", () => {
+    expect(citarChat("Un token es un par [C3]. Y más [C2][C3].", frags)).toEqual({
+      contenido: "Un token es un par [C3]. Y más [C2][C3].",
+      fuentesCitadas: [
+        { fuenteId: "a", nombreArchivo: "a.pdf", pagina: 1, fragmento: "contenido f3" },
+        { fuenteId: "b", nombreArchivo: "b.pdf", pagina: null, fragmento: "contenido f2" },
+      ],
+    });
+  });
+
+  it("solo cuentan las etiquetas entregadas: las demás salen del texto", () => {
+    expect(citarChat("Algo [C9]. Otro [C1, C7].", frags)).toEqual({
+      contenido: "Algo. Otro [C1].",
+      fuentesCitadas: [{ fuenteId: "a", nombreArchivo: "a.pdf", pagina: 3, fragmento: "contenido f1" }],
+    });
+  });
+
+  it("'No encontré eso en tus fuentes' → sin citas aunque el modelo haya puesto alguna", () => {
+    expect(citarChat("No encontré eso en tus fuentes. [C1]", frags)).toEqual({ contenido: "No encontré eso en tus fuentes.", fuentesCitadas: [] });
+    expect(citarChat("no encontre eso en tus fuentes", frags).fuentesCitadas).toEqual([]);
+    expect(citarChat("«No encontré eso en tus fuentes.» Pero [C1] dice algo.", frags)).toEqual({ contenido: "No encontré eso en tus fuentes.", fuentesCitadas: [] });
+  });
+
+  it("acepta los corchetes de gpt-oss 【C1】 y los normaliza a [C1] (hallado en B5)", () => {
+    expect(citarChat("Elimina caracteres【C1】. Y más 【C2, C9】.", frags)).toMatchObject({ contenido: "Elimina caracteres [C1]. Y más [C2]." });
+    expect(citarChat("Elimina caracteres【C1】.", frags).fuentesCitadas).toHaveLength(1);
+  });
+
+  it("respuesta sin citas: se devuelve tal cual, sin fuentesCitadas", () => {
+    expect(citarChat("Respuesta.", frags)).toEqual({ contenido: "Respuesta.", fuentesCitadas: [] });
   });
 });

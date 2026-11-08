@@ -28,21 +28,20 @@ function parsear(content: string | null): unknown {
   }
 }
 
+type Mensajes = ChatCompletionCreateParamsNonStreaming["messages"];
+
 // Un fallo del proveedor → 502 de inmediato (reintentar un 429 solo gasta más cuota).
 // Una salida que no valida → un reintento; si vuelve a fallar → 502.
-export async function pedirJson<T>(prompt: Prompt, salida: Salida<T>, crear: Crear = crearReal): Promise<T> {
+async function pedir<T>(
+  nombre: string,
+  messages: Mensajes,
+  extra: Partial<ChatCompletionCreateParamsNonStreaming>,
+  validar: (content: string | null) => T | null,
+  crear: Crear,
+): Promise<T> {
   const model = env().LLM_MODEL;
   if (!model) throw noConfigurado();
-  const body: ChatCompletionCreateParamsNonStreaming = {
-    model,
-    temperature: 0.2,
-    reasoning_effort: "low",
-    messages: [
-      { role: "system", content: prompt.system },
-      { role: "user", content: prompt.user },
-    ],
-    response_format: { type: "json_schema", json_schema: { name: salida.nombre, strict: true, schema: salida.jsonSchema } },
-  };
+  const body: ChatCompletionCreateParamsNonStreaming = { model, temperature: 0.2, reasoning_effort: "low", messages, ...extra };
 
   for (let intento = 1; intento <= 2; intento++) {
     let res;
@@ -54,9 +53,23 @@ export async function pedirJson<T>(prompt: Prompt, salida: Salida<T>, crear: Cre
       if ((err as { status?: number }).status === 429) throw errorLlm("El servicio de IA está saturado; intenta de nuevo en un minuto");
       throw errorLlm("El servicio de IA no respondió; intenta de nuevo");
     }
-    const valido = salida.validar(parsear(res.choices[0]?.message.content ?? null));
-    if (valido) return valido;
-    console.error(`[llm] salida inválida (${salida.nombre}, intento ${intento})`);
+    const valido = validar(res.choices[0]?.message.content ?? null);
+    if (valido !== null) return valido;
+    console.error(`[llm] salida inválida (${nombre}, intento ${intento})`);
   }
   throw errorLlm("La IA devolvió una respuesta inválida; intenta de nuevo");
+}
+
+export function pedirJson<T>(prompt: Prompt, salida: Salida<T>, crear: Crear = crearReal): Promise<T> {
+  const messages: Mensajes = [
+    { role: "system", content: prompt.system },
+    { role: "user", content: prompt.user },
+  ];
+  const response_format = { type: "json_schema" as const, json_schema: { name: salida.nombre, strict: true, schema: salida.jsonSchema } };
+  return pedir(salida.nombre, messages, { response_format }, (c) => salida.validar(parsear(c)), crear);
+}
+
+// Texto libre (chat): vale cualquier respuesta no vacía.
+export function pedirTexto(messages: Mensajes, crear: Crear = crearReal): Promise<string> {
+  return pedir("texto", messages, {}, (c) => c?.trim() || null, crear);
 }

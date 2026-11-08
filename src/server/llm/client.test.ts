@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resetEnv } from "@/server/env";
 import { AppError } from "@/server/http/errors";
-import { pedirJson, type Crear } from "./client";
+import { pedirJson, pedirTexto, type Crear } from "./client";
 import { salidaFlashcards } from "./schemas";
 
 const salida = salidaFlashcards(["S1"]);
@@ -76,5 +76,33 @@ describe("pedirJson", () => {
     const crear = vi.fn<Crear>();
     expect(await error502(pedirJson(prompt, salida, crear))).toMatch(/configurado/);
     expect(crear).not.toHaveBeenCalled();
+  });
+});
+
+describe("pedirTexto", () => {
+  const mensajes = [
+    { role: "system" as const, content: "s" },
+    { role: "user" as const, content: "u" },
+  ];
+
+  it("envía los mensajes sin response_format y devuelve el texto recortado", async () => {
+    const crear = vi.fn<Crear>(async () => resp("  Respuesta [C1].  "));
+    expect(await pedirTexto(mensajes, crear)).toBe("Respuesta [C1].");
+    expect(crear.mock.calls[0][0]).toMatchObject({ model: "modelo-de-prueba", temperature: 0.2, reasoning_effort: "low", messages: mensajes });
+    expect(crear.mock.calls[0][0]).not.toHaveProperty("response_format");
+  });
+
+  it("respuesta vacía → un reintento; dos vacías → 502", async () => {
+    const una = vi.fn<Crear>().mockResolvedValueOnce(resp("  ")).mockResolvedValueOnce(resp("ok"));
+    expect(await pedirTexto(mensajes, una)).toBe("ok");
+    const dos = vi.fn<Crear>(async () => resp(null));
+    expect(await error502(pedirTexto(mensajes, dos))).toMatch(/respuesta inválida/);
+    expect(dos).toHaveBeenCalledTimes(2);
+  });
+
+  it("429 del proveedor → 502 'saturado' sin reintentar", async () => {
+    const crear = vi.fn<Crear>(async () => Promise.reject(Object.assign(new Error("rate"), { status: 429 })));
+    expect(await error502(pedirTexto(mensajes, crear))).toMatch(/saturado/);
+    expect(crear).toHaveBeenCalledTimes(1);
   });
 });
