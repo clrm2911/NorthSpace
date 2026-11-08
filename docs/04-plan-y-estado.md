@@ -68,4 +68,4 @@ Next.js 16 + React 19 + TS + Tailwind en Vercel. Una sola pantalla sin persisten
 | P-09 | ORM | **Resuelto**: Prisma (D-013) |
 | P-10 | Límite de subida | **Resuelto**: 4 MB (D-023) |
 | P-11 | Acceso de César al repo de Anghely | **Resuelto**: tiene permiso de escritura |
-| P-12 | Cuota de Gemini (100 textos/min por proyecto) frente a archivos de más de ~100 fragmentos y a varios usuarios a la vez | Pendiente de decisión de César: rellenar después con un script, reintentar dentro de la subida o vincular facturación |
+| P-12 | Cuota de Gemini (100 textos/min por proyecto) frente a archivos de más de ~100 fragmentos y a varios usuarios a la vez | **Resuelto** (D-041): se rellena después con `node scripts/backfill-embeddings.mjs`; vincular facturación queda como opción si la cuota no alcanza en la evaluación |
