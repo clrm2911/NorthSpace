@@ -46,7 +46,7 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Base en Neon | **Creada** (2026-11-06): Postgres 18.6 + pgvector 0.8.6, esquema 001 aplicado, Prisma 7 conectado (D-037) |
 | Claves de Groq y Gemini | Creadas y verificadas (D-040, D-041). Gemini en Free Tier: 100 embeddings/min por proyecto |
 | Corte A | **Terminado 2026-11-07** (meta era 6-nov): auth, espacios, fuentes TXT/PDF; 54 pruebas y `scripts/smoke.sh` (25 verificaciones) en verde. Recortado por ahora: DOCX/PPTX (415). Plan: `docs/superpowers/plans/2026-11-05-corte-a.md` |
-| Corte B | En curso. B0 (proveedores) y B1 (embeddings en la ingesta) hechos 2026-11-07. Plan: `docs/superpowers/plans/2026-11-07-corte-b.md` |
+| Corte B | En curso. B0 (proveedores), B1 (embeddings en la ingesta) y B2 (recuperación) hechos 2026-11-07. Plan: `docs/superpowers/plans/2026-11-07-corte-b.md` |
 | Despliegue | No iniciado |
 | Frontend nuevo | A cargo de Anghely |
 | D2L | Fuera del sprint |
@@ -58,7 +58,7 @@ Next.js 16 + React 19 + TS + Tailwind en Vercel. Una sola pantalla sin persisten
 | # | Tema | Estado |
 |---|---|---|
 | P-01 | Contexto para generaciones sin pregunta | **Resuelto** en D-025 |
-| P-02 | Calidad de la recuperación (embeddings y respaldo FTS) con documentos reales; ¿hace falta umbral de similitud? Ojo: en FTS `spanish`, "más" es palabra vacía pero "mas" (sin tilde) no, así que una consulta AND con "mas" no encuentra nada; usar OR (como prevé la spec) | Medir y documentar |
+| P-02 | Calidad de la recuperación (embeddings y respaldo FTS) con documentos reales; ¿hace falta umbral de similitud? Ojo: en FTS `spanish`, "más" es palabra vacía pero "mas" (sin tilde) no, así que una consulta AND con "mas" no encuentra nada; usar OR (como prevé la spec) | FTS con OR verificado ("mas" sin tilde funciona, D-042). Falta: umbral de similitud y documentos reales |
 | P-03 | Modelo de Groq vigente; límites gratuitos de Groq y Gemini | Groq: verificado (D-040). Gemini: 100/min verificado (D-041); límite diario [Sin verificar] |
 | P-04 | Extracción de texto con PDFs/PPTX reales | PDF generado de 3 páginas: OK (texto, tildes y página por fragmento). Falta probar PDFs reales de la universidad |
 | P-05 | Hosting | **Resuelto**: Vercel + Neon; límites del plan [Sin verificar] |
