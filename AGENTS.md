@@ -18,7 +18,7 @@ Contexto para agentes de código (Claude Code, Codex u otros). Léelo completo a
 
 Plataforma web de estudio inteligente estilo NotebookLM para estudiantes universitarios (proyecto de grado, Universidad del Norte). El usuario crea **Espacios** (uno por materia o tema), sube **Fuentes** (PDF, DOCX, PPTX, TXT) y la plataforma genera resumen, quiz y flashcards y responde en un chat, **siempre a partir de esas fuentes (RAG) y citándolas**.
 
-- Backend: César. Frontend: Anghely. **Ambos trabajan en el mismo repo Next.js** (el de Anghely, ampliado con `/api/v1`). Ver propiedad de rutas abajo.
+- **Desde 2026-11-07 César lleva todo el repo, frontend incluido (D-048).** El repo nació del prototipo de Anghely (frontend previo + rutas `/api/*`), ampliado con `/api/v1`; ese código previo puede cambiarse o retirarse.
 - Alcance, glosario y fuera de alcance: `docs/00-vision-y-alcance.md`.
 
 ## Stack
@@ -40,13 +40,14 @@ npx prisma db pull && npx prisma generate        # usa DATABASE_URL_UNPOOLED; ge
 npm run dev                          # http://localhost:3000
 npm run test                         # vitest: funciones puras
 npx eslint src/server src/app/api/v1 # lint del backend (el lint global falla por código legacy)
-scripts/smoke.sh [URL base]          # curl contra el API v1; por defecto http://localhost:3000/api/v1
+scripts/smoke.sh [URL base]          # curl contra el API v1 (necesita las claves reales); por defecto http://localhost:3000/api/v1
+node scripts/backfill-embeddings.mjs # rellena embeddings NULL (cuota de Gemini agotada al subir; D-041); se corre una vez y espera solo
 ```
-`npx tsc --noEmit` y `next build` fallan por un import roto en el legacy `src/app/api/chat/route.ts` (`@/lib/study-generator`), que es de Anghely.
+`npx tsc --noEmit` y `next build` fallan por un import roto en el legacy `src/app/api/chat/route.ts` (`@/lib/study-generator`), pendiente de la limpieza del código previo (D-048).
 
 ## Reglas que no se negocian
 
-1. **El contrato manda.** `openapi.yaml` (raíz) es la fuente de verdad de rutas y formas de datos. Si hay que cambiarlo: primero el contrato, registro en `docs/decisiones.md`, y avisar (Anghely depende de él). Solo cambios aditivos.
+1. **El contrato manda.** `openapi.yaml` (raíz) es la fuente de verdad de rutas y formas de datos. Si hay que cambiarlo: primero el contrato y registro en `docs/decisiones.md`; el frontend lo consume. Solo cambios aditivos.
 2. **Errores siempre** `{ "error": { "codigo": "...", "mensaje": "..." } }` con los códigos HTTP del contrato. Nunca un stack trace ni HTML al cliente.
 3. **Aislamiento por usuario.** Un recurso ajeno devuelve 404, no 403. Toda consulta filtra por el usuario del token (directo o vía el Espacio).
 4. **RAG estricto.** Generación y chat usan solo fragmentos de las fuentes `listo` del Espacio, nunca el conocimiento general del LLM como fuente. Toda búsqueda filtra por `espacio_id`. Toda cita devuelta debe corresponder a un fragmento que realmente se entregó al modelo.
@@ -61,18 +62,18 @@ scripts/smoke.sh [URL base]          # curl contra el API v1; por defecto http:/
 
 ## Alcance de este agente
 
-El agente trabaja **solo en el backend** (César). El frontend de Anghely está en transición y no debe compararse con estos docs ni modificarse; el punto de encuentro es `openapi.yaml`. Backend aún por crear: `src/server/`, `src/app/api/v1/`, `prisma/`, `scripts/` y pruebas.
+El agente trabaja en **todo el repo** (D-048): backend y frontend. Como siempre, nada se empieza sin aprobación de César.
 
-## Propiedad de rutas (repo compartido)
+## Mapa del repo
 
-| Quién | Carpetas |
+| Qué | Carpetas |
 |---|---|
-| César (backend) | `src/server/**`, `src/app/api/v1/**`, `prisma/**`, `db/**`, `scripts/**`, `docs/**` |
-| Anghely (frontend) | `src/app/**` (excepto `api/**`), `src/components/**`, estilos, `public/**` |
-| Legacy (no tocar) | `src/app/api/*` fuera de `v1`, `src/lib/**`, `src/content/**` |
-| Compartidos (avisar antes de tocar) | `openapi.yaml`, `AGENTS.md`, `package.json`, `.env.example` |
+| Backend (hecho, Cortes A y B) | `src/server/**`, `src/app/api/v1/**`, `prisma/**`, `db/**`, `scripts/**` |
+| Frontend | `src/app/**` (excepto `api/**`), `src/components/**`, estilos, `public/**` |
+| Código previo (prototipo de Anghely; se puede cambiar o retirar) | `src/app/api/*` fuera de `v1`, `src/lib/**`, `src/content/**` y las pantallas que los usan |
+| Documentación | `docs/**`, `openapi.yaml`, `AGENTS.md`, `README.md` |
 
-Las rutas legacy `/api/*` **no se tocan**: se retiran cuando el frontend migre a `/api/v1`. Los extractores que usan (`pdf-parse`, `mammoth`, `jszip`, `pptx-parser`) ya están en `package.json`: reutilízalos, no dupliques dependencias.
+El frontend nuevo debe usar solo `/api/v1`. Las rutas previas `/api/*` se retiran en cuanto nada dependa de ellas. Los extractores (`pdf-parse`, `mammoth`, `jszip`) ya están en `package.json`: reutilízalos, no dupliques dependencias.
 
 ## Mapa de documentación
 

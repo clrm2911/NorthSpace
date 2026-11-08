@@ -18,7 +18,7 @@ Detalle en `openapi.yaml` (fuente de verdad). Aquí las convenciones y comportam
 | 502 | ERROR_LLM | Proveedor de IA falló o salida inválida tras reintentar (añadido 2026-11-03) |
 
 Comportamientos:
-- **Subida:** `POST /espacios/{id}/fuentes`, multipart campo `archivo`. Responde **202** con la Fuente; normalmente ya en `listo`/`error` (ingesta síncrona), pero el frontend debe tolerar `procesando` y sondear `GET /espacios/{id}/fuentes` cada 2-3 s. El tamaño efectivo lo fija el servidor: **4 MB** (D-023, decidido; el contrato menciona 20 MB como tope teórico). El frontend debe validar 4 MB antes de subir para no chocar con el 413 de Vercel, que no es JSON.
+- **Subida:** `POST /espacios/{id}/fuentes`, multipart campo `archivo`. Responde **202** con la Fuente; normalmente ya en `listo`/`error` (ingesta síncrona), pero el frontend debe tolerar `procesando` y sondear `GET /espacios/{id}/fuentes` cada 2-3 s. El tamaño efectivo lo fija el servidor: **4 MB** (D-023, decidido; el contrato dice 4 MB desde D-048). El frontend debe validar 4 MB antes de subir para no chocar con el 413 de Vercel, que no es JSON.
 - **Generaciones:** `POST /espacios/{id}/generaciones` `{tipo, cantidad?}` → 201 con `Generacion` (contenido por tipo, `fuentesCitadas`). Sin streaming.
 - **Chat:** `POST /espacios/{id}/chat` `{mensaje}` → 201 con el mensaje `assistant` (con `fuentesCitadas` incluyendo `fragmento`). `GET` historial cronológico; `DELETE` lo limpia (204).
 - **Cambios al contrato:** solo aditivos, registrados en `decisiones.md` y avisados al frontend. Mock para el frontend: `npx @stoplight/prism-cli mock openapi.yaml` [Sin probar].

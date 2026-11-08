@@ -192,3 +192,7 @@ Con la documentación oficial y una llamada real a cada uno:
 - Se quita el 415 provisional para DOCX y PPTX (la detección por extensión + firma ZIP ya existía). shortcut: no hay límite de descompresión; el tope de 4 MB del archivo comprimido acota el riesgo para el MVP.
 - **Hallazgo:** con JSON estricto, Groq valida la salida del modelo y, si no cumple el esquema, responde **HTTP 400 `json_validate_failed`** en vez de devolverla (pasó una vez en el humo, con el resumen). Antes se trataba como caída del proveedor (502 sin reintento); ahora cuenta como salida inválida y usa el reintento. Prueba añadida.
 - `scripts/fixtures.mjs` genera `codigo-intermedio.docx` y `semantico.pptx` (con `jszip`) con contenido que no está en los demás archivos; `scripts/smoke.sh` los sube y comprueba que el chat cita el DOCX (sin página) y la diapositiva 2 del PPTX. Humo: 57 verificaciones en verde.
+
+### D-048 · César lleva todo el repo · Decidido · 2026-11-07
+César asume también el frontend: el código previo del prototipo de Anghely (pantallas, rutas `/api/*` fuera de `v1`, `src/lib/**`, `src/content/**`) se puede cambiar o retirar. Motivo: sin noticias de Anghely y el import roto del legacy (`@/lib/study-generator`) bloquea `next build` y por tanto el despliegue. `AGENTS.md` actualizado (alcance y mapa del repo). La limpieza concreta se planea aparte.
+Además: `openapi.yaml` decía "máximo 20 MB" en la subida de fuentes; se corrige el texto a 4 MB (`MAX_UPLOAD_MB`, D-023). Solo cambia la descripción, no la forma de los datos.

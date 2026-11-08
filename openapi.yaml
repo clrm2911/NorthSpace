@@ -193,7 +193,7 @@ paths:
           $ref: '#/components/responses/NotFound'
     post:
       tags: [Fuentes]
-      summary: Subir una fuente (PDF, DOCX, PPTX o TXT; máximo 20 MB)
+      summary: Subir una fuente (PDF, DOCX, PPTX o TXT; máximo 4 MB, MAX_UPLOAD_MB)
       description: |
         Responde 202. El servidor puede terminar la ingesta dentro de la misma petición
         (estado final `listo` o `error`) o devolver `procesando`; el frontend debe tratar
@@ -225,7 +225,7 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
         '413':
-          description: Archivo mayor a 20 MB (ARCHIVO_MUY_GRANDE)
+          description: Archivo mayor al límite del servidor, 4 MB (ARCHIVO_MUY_GRANDE)
           content:
             application/json:
               schema:
