@@ -1,2 +1,2 @@
 - [Use graphify and ponytail](use-graphify-and-ponytail.md) — user wants both skills used when relevant
-- [Project context docs](project-context-docs.md) — user is César; owns whole repo since 2026-11-07 (was backend only); docs/ are reference, single AGENTS.md
+- [Project context docs](project-context-docs.md) — César = backend; Anghely does frontend again (2026-11-10); only functional files go to GitHub; docs backed up in private respaldo repo
