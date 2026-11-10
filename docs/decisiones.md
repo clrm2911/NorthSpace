@@ -209,3 +209,9 @@ Con la documentación oficial de Vercel (functions/limitations, configuring-func
 - **Protección de despliegues:** Hobby incluye Vercel Authentication y Standard Protection (protege todo salvo el dominio de producción). El valor por defecto en proyectos nuevos **no está documentado**: se revisa en el panel tras crear el proyecto y el humo se corre contra el dominio de producción.
 - **Variables por CLI:** `vercel env add NOMBRE production`; también acepta el valor por stdin (`< archivo`) o `--value` (este último queda en el historial de la terminal: no usarlo con secretos). En Production el tipo por defecto es `secret`.
 - **Instalación:** Vercel instala las dependencias de `package.json` (incluidas las dev) en el build; no aclara si siempre corre `postinstall` con la caché. Por eso el build pasa a `prisma generate && next build`.
+
+### D-050 · El frontend vuelve a Anghely; PR solo con archivos funcionales · Decidido · 2026-11-10
+- Anghely hace el frontend sobre `/api/v1` (revierte la parte de frontend de D-048). Su prototipo previo **no** se restaura.
+- Se despliega con **su** proyecto de Vercel conectado a GitHub (merge a `master` → despliegue); ella carga las variables a partir de `.env.example`. El plan de Corte C con la CLI queda sin efecto salvo C1 (`build` = `prisma generate && next build`, `grande.txt` de 4.2 MB).
+- El PR a `master` lleva solo código, configuración, `scripts/`, `db/`, `prisma/`, `openapi.yaml` y `README.md`, en un único commit sobre `origin/master`. `docs/`, `AGENTS.md` y `CLAUDE.md` de esta rama quedan fuera (en `master` siguen los que ya había).
+- Respaldo completo (historial con docs, grafo de graphify y memoria de Claude) en el repo privado `clrm2911/Plataforma-Web-de-Estudio-UN-respaldo`.

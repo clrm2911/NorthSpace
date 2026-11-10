@@ -76,7 +76,7 @@ writeFileSync(
   `${dir}/apuntes.txt`,
   "﻿Resumen de sintaxis\n\nLa gramática libre de contexto define la estructura del lenguaje. Un analizador LL(1) es descendente y predictivo; un analizador LR(1) es ascendente.\n",
 );
-writeFileSync(`${dir}/grande.txt`, "a".repeat(5 * 1024 * 1024));
+writeFileSync(`${dir}/grande.txt`, "a".repeat(4.2 * 1024 * 1024)); // > 4 MB de la app, < 4.5 MB de Vercel
 writeFileSync(`${dir}/programa.exe`, Buffer.from([0x4d, 0x5a, 0x90, 0x00]));
 
 // DOCX y PPTX mínimos válidos. Su contenido no está en los demás archivos, para probar que el chat los cita.
