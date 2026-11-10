@@ -1,0 +1,122 @@
+{
+  "eslint.config.mjs": {
+    "mtime": 1792891619.571031,
+    "seen": 1793150002.7742226,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": "dfa1f5f6a7037bf39dc510f30b180002"
+  },
+  "next.config.ts": {
+    "mtime": 1792891619.571031,
+    "seen": 1793150002.7742283,
+    "ast_hash": "9b77af189a21a7a64e4bd7a426f64176",
+    "semantic_hash": "9b77af189a21a7a64e4bd7a426f64176"
+  },
+  "package.json": {
+    "mtime": 1792891619.575031,
+    "seen": 1793150002.7742302,
+    "ast_hash": "ac958ba762b53c0ab651e4d8d341864f",
+    "semantic_hash": "ac958ba762b53c0ab651e4d8d341864f"
+  },
+  "postcss.config.mjs": {
+    "mtime": 1792891619.575031,
+    "seen": 1793150002.7742314,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "src/app/api/academic/route.ts": {
+    "mtime": 1792891619.5818853,
+    "seen": 1793150002.7742329,
+    "ast_hash": "60cb982e761c10a9df0d22cb19909e75",
+    "semantic_hash": "60cb982e761c10a9df0d22cb19909e75"
+  },
+  "src/app/api/chat/route.ts": {
+    "mtime": 1792891619.5818853,
+    "seen": 1793150002.774234,
+    "ast_hash": "d1a1d6e0a23b6b21251209f6d0f2ba2a",
+    "semantic_hash": "d1a1d6e0a23b6b21251209f6d0f2ba2a"
+  },
+  "src/app/api/env-check/route.ts": {
+    "mtime": 1792891619.5818853,
+    "seen": 1793150002.7742355,
+    "ast_hash": "2d531a484697e9b0b038ab53f4bc8119",
+    "semantic_hash": "2d531a484697e9b0b038ab53f4bc8119"
+  },
+  "src/app/api/generate/route.ts": {
+    "mtime": 1792891619.5818853,
+    "seen": 1793150002.7742364,
+    "ast_hash": "497e29390ab3231b15d747c0615ca9af",
+    "semantic_hash": "497e29390ab3231b15d747c0615ca9af"
+  },
+  "src/app/api/institutional/upload/route.ts": {
+    "mtime": 1792891619.5848176,
+    "seen": 1793150002.7742374,
+    "ast_hash": "7805ba30683967f20b99dca8b89927cb",
+    "semantic_hash": "7805ba30683967f20b99dca8b89927cb"
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1792891619.5848176,
+    "seen": 1793150002.7742388,
+    "ast_hash": "6abd126a1efee383540c6c018fac64e6",
+    "semantic_hash": "6abd126a1efee383540c6c018fac64e6"
+  },
+  "src/app/page.tsx": {
+    "mtime": 1792891619.5848176,
+    "seen": 1793150002.7742398,
+    "ast_hash": "59551ecaa5502e1b46bea80f41ec2148",
+    "semantic_hash": "59551ecaa5502e1b46bea80f41ec2148"
+  },
+  "src/components/aurora-mascot.tsx": {
+    "mtime": 1792891619.5848176,
+    "seen": 1793150002.774241,
+    "ast_hash": "a5f7a2eba01f8642ceaa3daa47ba8845",
+    "semantic_hash": "a5f7a2eba01f8642ceaa3daa47ba8845"
+  },
+  "src/components/institutional-upload-form.tsx": {
+    "mtime": 1792891619.586242,
+    "seen": 1793150002.7742422,
+    "ast_hash": "d5ee7db9d665f8c1b91d9d40b908b580",
+    "semantic_hash": "d5ee7db9d665f8c1b91d9d40b908b580"
+  },
+  "src/components/study-form.tsx": {
+    "mtime": 1792891619.586242,
+    "seen": 1793150002.774243,
+    "ast_hash": "02d6daa630491f14859156c09f5c6849",
+    "semantic_hash": "02d6daa630491f14859156c09f5c6849"
+  },
+  "src/components/study-results.tsx": {
+    "mtime": 1792891619.586242,
+    "seen": 1793150002.774244,
+    "ast_hash": "b0ef49531b7b75ef705535bf0a67e956",
+    "semantic_hash": "b0ef49531b7b75ef705535bf0a67e956"
+  },
+  "src/lib/institutional-knowledge.ts": {
+    "mtime": 1792891619.6190312,
+    "seen": 1793150002.7742453,
+    "ast_hash": "d8299051dc06dabfc957c98123d5bffc",
+    "semantic_hash": "d8299051dc06dabfc957c98123d5bffc"
+  },
+  "src/lib/openai.ts": {
+    "mtime": 1792891619.6190312,
+    "seen": 1793150002.7742465,
+    "ast_hash": "4a644f3d2992d025118824a84519def0",
+    "semantic_hash": "4a644f3d2992d025118824a84519def0"
+  },
+  "src/lib/ppt-reader.ts": {
+    "mtime": 1792891619.6190312,
+    "seen": 1793150002.7742474,
+    "ast_hash": "22ce804918618706fb892053af0683a2",
+    "semantic_hash": "22ce804918618706fb892053af0683a2"
+  },
+  "src/types/pptx-parser.d.ts": {
+    "mtime": 1792891619.6190312,
+    "seen": 1793150002.7742486,
+    "ast_hash": "d5d7b2ef5455dea6fa734f9b28a32459",
+    "semantic_hash": "d5d7b2ef5455dea6fa734f9b28a32459"
+  },
+  "tsconfig.json": {
+    "mtime": 1792891619.6190312,
+    "seen": 1793150002.7742498,
+    "ast_hash": "ee17fd1c97c735e9f3564e3f5251f125",
+    "semantic_hash": "ee17fd1c97c735e9f3564e3f5251f125"
+  }
+}

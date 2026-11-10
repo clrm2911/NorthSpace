@@ -1,0 +1,346 @@
+{
+  "communities": {
+    "0": [
+      "eslint_config",
+      "eslint_config_eslintconfig",
+      "package",
+      "package_dependencies",
+      "package_dependencies_jszip",
+      "package_dependencies_mammoth",
+      "package_dependencies_openai",
+      "package_dependencies_react_dom",
+      "package_devdependencies",
+      "package_devdependencies_eslint",
+      "package_devdependencies_eslint_config_next",
+      "package_devdependencies_tailwindcss",
+      "package_devdependencies_tailwindcss_postcss",
+      "package_devdependencies_types_node",
+      "package_devdependencies_types_react",
+      "package_devdependencies_types_react_dom",
+      "package_devdependencies_typescript",
+      "package_name",
+      "package_private",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_scripts_lint",
+      "package_scripts_start",
+      "package_version",
+      "ref_eslint",
+      "ref_eslint_config_next",
+      "ref_jszip",
+      "ref_mammoth",
+      "ref_openai",
+      "ref_react_dom",
+      "ref_tailwindcss",
+      "ref_tailwindcss_postcss",
+      "ref_types_node",
+      "ref_types_react",
+      "ref_types_react_dom",
+      "ref_typescript"
+    ],
+    "1": [
+      "dommatrix",
+      "node_fs",
+      "package_dependencies_dommatrix",
+      "package_dependencies_pdf_parse",
+      "pdf_parse",
+      "ref_dommatrix",
+      "ref_lib_study_generator",
+      "ref_node_fs",
+      "ref_node_path",
+      "ref_pdf_parse",
+      "src_app_api_chat_route",
+      "src_app_api_chat_route_post",
+      "src_app_api_chat_route_runtime",
+      "src_app_api_generate_route",
+      "src_app_api_generate_route_post",
+      "src_app_api_generate_route_runtime",
+      "src_lib_institutional_knowledge",
+      "src_lib_institutional_knowledge_derivetitle",
+      "src_lib_institutional_knowledge_extractkeywords",
+      "src_lib_institutional_knowledge_getinstitutionalknowledge",
+      "src_lib_institutional_knowledge_institutionalcontentdir",
+      "src_lib_institutional_knowledge_institutionalknowledgeresult",
+      "src_lib_institutional_knowledge_knowledgechunk",
+      "src_lib_institutional_knowledge_loadknowledgechunks",
+      "src_lib_institutional_knowledge_readdirectorysafely",
+      "src_lib_institutional_knowledge_scorechunk",
+      "src_lib_institutional_knowledge_supportedextensions"
+    ],
+    "2": [
+      "package_dependencies_react",
+      "ref_react",
+      "src_app_page",
+      "src_app_page_featurecard",
+      "src_app_page_home",
+      "src_app_page_metric",
+      "src_app_page_pill",
+      "src_components_aurora_mascot",
+      "src_components_aurora_mascot_auroramascot",
+      "src_components_aurora_mascot_auroramascot_handleoptionclick",
+      "src_components_aurora_mascot_auroramascot_toggle",
+      "src_components_aurora_mascot_options",
+      "src_components_institutional_upload_form",
+      "src_components_institutional_upload_form_institutionaluploadform",
+      "src_components_institutional_upload_form_institutionaluploadform_handlesubmit",
+      "src_components_study_form",
+      "src_components_study_form_studyform",
+      "src_components_study_form_studyform_handlesubmit",
+      "src_components_study_form_studyform_onauroraoption",
+      "src_components_study_results",
+      "src_components_study_results_card",
+      "src_components_study_results_results",
+      "src_components_study_results_resultsprops",
+      "src_lib_openai_studycontent"
+    ],
+    "3": [
+      "tsconfig",
+      "tsconfig_compileroptions",
+      "tsconfig_compileroptions_allowjs",
+      "tsconfig_compileroptions_esmoduleinterop",
+      "tsconfig_compileroptions_incremental",
+      "tsconfig_compileroptions_isolatedmodules",
+      "tsconfig_compileroptions_jsx",
+      "tsconfig_compileroptions_lib",
+      "tsconfig_compileroptions_module",
+      "tsconfig_compileroptions_moduleresolution",
+      "tsconfig_compileroptions_noemit",
+      "tsconfig_compileroptions_paths",
+      "tsconfig_compileroptions_plugins",
+      "tsconfig_compileroptions_resolvejsonmodule",
+      "tsconfig_compileroptions_skiplibcheck",
+      "tsconfig_compileroptions_strict",
+      "tsconfig_compileroptions_target",
+      "tsconfig_exclude",
+      "tsconfig_include"
+    ],
+    "4": [
+      "src_lib_openai",
+      "src_lib_openai_buildflashcards",
+      "src_lib_openai_buildinstitutionalappendix",
+      "src_lib_openai_buildlocalstudycontent",
+      "src_lib_openai_buildquizzes",
+      "src_lib_openai_buildrecommendations",
+      "src_lib_openai_buildsourcesummary",
+      "src_lib_openai_buildtopicsummary",
+      "src_lib_openai_buildusermessage",
+      "src_lib_openai_cleanuptopic",
+      "src_lib_openai_extracttopic",
+      "src_lib_openai_generatestudycontent",
+      "src_lib_openai_infertopicfromsource",
+      "src_lib_openai_normalizestudycontent",
+      "src_lib_openai_openaiapikey",
+      "src_lib_openai_parsecontent",
+      "src_lib_openai_studyflashcard",
+      "src_lib_openai_studyquiz"
+    ],
+    "5": [
+      "next_config",
+      "next_config_nextconfig",
+      "package_dependencies_next",
+      "ref_next",
+      "src_app_api_env_check_route",
+      "src_app_api_env_check_route_get",
+      "src_app_api_env_check_route_runtime",
+      "src_app_globals",
+      "src_app_layout",
+      "src_app_layout_bodyfont",
+      "src_app_layout_displayfont",
+      "src_app_layout_metadata",
+      "src_app_layout_monofont",
+      "src_app_layout_rootlayout"
+    ],
+    "6": [
+      "src_app_api_institutional_upload_route",
+      "src_app_api_institutional_upload_route_buildmarkdown",
+      "src_app_api_institutional_upload_route_cleantext",
+      "src_app_api_institutional_upload_route_createslug",
+      "src_app_api_institutional_upload_route_decodexml",
+      "src_app_api_institutional_upload_route_extractpptxtext",
+      "src_app_api_institutional_upload_route_extracttext",
+      "src_app_api_institutional_upload_route_getavailablefilename",
+      "src_app_api_institutional_upload_route_institutionaldir",
+      "src_app_api_institutional_upload_route_pathexists",
+      "src_app_api_institutional_upload_route_post",
+      "src_app_api_institutional_upload_route_runtime"
+    ],
+    "7": [
+      "package_dependencies_pptx_parser",
+      "pptx_parser",
+      "ref_fs",
+      "ref_pptx_parser",
+      "src_app_api_academic_route",
+      "src_app_api_academic_route_post",
+      "src_app_api_academic_route_runtime",
+      "src_lib_ppt_reader",
+      "src_lib_ppt_reader_extracttextfromppt"
+    ],
+    "8": [
+      "postcss_config",
+      "postcss_config_config"
+    ],
+    "9": [
+      "src_types_pptx_parser_d",
+      "src_types_pptx_parser_d_pptx_parser"
+    ]
+  },
+  "cohesion": {
+    "0": 0.07357357357357357,
+    "1": 0.10826210826210826,
+    "2": 0.13043478260869565,
+    "3": 0.10526315789473684,
+    "4": 0.20915032679738563,
+    "5": 0.14285714285714285,
+    "6": 0.2878787878787879,
+    "7": 0.2777777777777778,
+    "8": 1.0,
+    "9": 1.0
+  },
+  "gods": [
+    {
+      "id": "tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "degree": 16
+    },
+    {
+      "id": "src_lib_openai_buildlocalstudycontent",
+      "label": "buildLocalStudyContent()",
+      "degree": 11
+    },
+    {
+      "id": "src_lib_openai_generatestudycontent",
+      "label": "generateStudyContent()",
+      "degree": 9
+    },
+    {
+      "id": "ref_next",
+      "label": "next",
+      "degree": 9
+    },
+    {
+      "id": "src_lib_institutional_knowledge_getinstitutionalknowledge",
+      "label": "getInstitutionalKnowledge()",
+      "degree": 8
+    },
+    {
+      "id": "src_app_page_home",
+      "label": "Home()",
+      "degree": 6
+    },
+    {
+      "id": "src_components_study_form_studyform",
+      "label": "StudyForm()",
+      "degree": 6
+    },
+    {
+      "id": "src_app_api_institutional_upload_route_post",
+      "label": "POST()",
+      "degree": 6
+    },
+    {
+      "id": "src_app_api_generate_route_post",
+      "label": "POST()",
+      "degree": 5
+    },
+    {
+      "id": "src_components_aurora_mascot_auroramascot",
+      "label": "AuroraMascot()",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "POST()",
+      "target": "generateStudyContent()",
+      "source_files": [
+        "src/app/api/generate/route.ts",
+        "src/lib/openai.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "POST()",
+      "target": "generateStudyContent()",
+      "source_files": [
+        "src/app/api/academic/route.ts",
+        "src/lib/openai.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "ResultsProps",
+      "target": "StudyContent",
+      "source_files": [
+        "src/components/study-results.tsx",
+        "src/lib/openai.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "POST()",
+      "target": "getInstitutionalKnowledge()",
+      "source_files": [
+        "src/app/api/chat/route.ts",
+        "src/lib/institutional-knowledge.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "POST()",
+      "target": "getInstitutionalKnowledge()",
+      "source_files": [
+        "src/app/api/generate/route.ts",
+        "src/lib/institutional-knowledge.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `next` connect `next` to `package.json`, `institutional-knowledge.ts`, `upload/route.ts`, `academic/route.ts`?",
+      "why": "High betweenness centrality (0.232) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `package.json` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07357357357357357 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `react` connect `page.tsx` to `package.json`?",
+      "why": "High betweenness centrality (0.118) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `institutional-knowledge.ts` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.10826210826210826 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `openai` connect `package.json` to `institutional-knowledge.ts`, `openai.ts`?",
+      "why": "High betweenness centrality (0.085) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `page.tsx` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13043478260869565 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `compilerOptions` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected."
+    }
+  ]
+}
