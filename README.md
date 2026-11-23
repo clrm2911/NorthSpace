@@ -71,4 +71,4 @@ docs/              visión, arquitectura, modelo de datos, contrato, plan y esta
 
 ## Estado
 
-Backend completo y probado (Cortes A y B; ver [`docs/04-plan-y-estado.md`](docs/04-plan-y-estado.md)); `next build` en verde y la prueba de humo pasa también contra el build de producción. Pendiente: frontend sobre `/api/v1` (hoy hay una página provisional) y despliegue en Vercel. Decisiones técnicas en [`docs/decisiones.md`](docs/decisiones.md).
+Backend completo y probado (Cortes A y B; ver [`docs/04-plan-y-estado.md`](docs/04-plan-y-estado.md)); `next build` en verde y la prueba de humo pasa también contra el build de producción. Frontend NorthSpace de Anghely sobre `/api/v1` integrado (D-051); se despliega desde `master` en el proyecto de Vercel de ella. Decisiones técnicas en [`docs/decisiones.md`](docs/decisiones.md).

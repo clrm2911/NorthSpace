@@ -18,7 +18,8 @@ Contexto para agentes de código (Claude Code, Codex u otros). Léelo completo a
 
 Plataforma web de estudio inteligente estilo NotebookLM para estudiantes universitarios (proyecto de grado, Universidad del Norte). El usuario crea **Espacios** (uno por materia o tema), sube **Fuentes** (PDF, DOCX, PPTX, TXT) y la plataforma genera resumen, quiz y flashcards y responde en un chat, **siempre a partir de esas fuentes (RAG) y citándolas**.
 
-- **Desde 2026-11-07 César lleva todo el repo, frontend incluido (D-048).** El repo nació del prototipo de Anghely (frontend previo + rutas `/api/*`), ampliado con `/api/v1`; ese código previo puede cambiarse o retirarse.
+- **Reparto (D-010, D-050):** César hace el backend (`/api/v1`); Anghely hace el frontend NorthSpace (`src/app/page.tsx`), que consume solo `/api/v1`.
+- **Repositorio oficial (`Angeramos/Plataforma-Web-de-Estudio-UN`): solo archivos funcionales** (D-050, D-051). Se trabaja en `Develop` y de ahí pasa a `master`. `docs/`, `respaldo/` y este `AGENTS.md` completo viven solo en el respaldo privado.
 - Alcance, glosario y fuera de alcance: `docs/00-vision-y-alcance.md`.
 
 ## Stack
@@ -42,6 +43,7 @@ npm run test                         # vitest: funciones puras
 npx eslint                           # lint de todo el repo
 npx next build                       # build de producción (tsc incluido)
 scripts/smoke.sh [URL base]          # curl contra el API v1 (necesita las claves reales); por defecto http://localhost:3000/api/v1
+npm run db:check                     # revisa la conexión con la base (scripts/check-db.mjs)
 node scripts/backfill-embeddings.mjs # rellena embeddings NULL (cuota de Gemini agotada al subir; D-041); se corre una vez y espera solo
 ```
 
@@ -62,15 +64,14 @@ node scripts/backfill-embeddings.mjs # rellena embeddings NULL (cuota de Gemini 
 
 ## Alcance de este agente
 
-El agente trabaja en **todo el repo** (D-048): backend y frontend. Como siempre, nada se empieza sin aprobación de César.
+El agente trabaja sobre todo en el backend. Puede tocar el frontend si César lo pide, avisando a Anghely. Como siempre, nada se empieza sin aprobación de César.
 
 ## Mapa del repo
 
 | Qué | Carpetas |
 |---|---|
 | Backend (hecho, Cortes A y B) | `src/server/**`, `src/app/api/v1/**`, `prisma/**`, `db/**`, `scripts/**` |
-| Frontend | `src/app/**` (excepto `api/**`), `src/components/**`, estilos, `public/**` |
-| Código previo (prototipo de Anghely) | **Retirado** el 2026-11-07 (D-048); sigue en el historial de git |
+| Frontend NorthSpace (Anghely, PR #2 y #3) | `src/app/page.tsx`, `src/app/globals.css`, `src/app/layout.tsx` |
 | Documentación | `docs/**`, `openapi.yaml`, `AGENTS.md`, `README.md` |
 
 El frontend nuevo usa solo `/api/v1`. Los extractores (`pdf-parse`, `mammoth`, `jszip`) ya están en `package.json`: reutilízalos, no dupliques dependencias.

@@ -1,6 +1,6 @@
 # 04 · Plan y estado
 
-Última actualización: 2026-11-07. **Mantén este archivo al día** al terminar cada tarea.
+Última actualización: 2026-11-23. **Mantén este archivo al día** al terminar cada tarea.
 
 ## Reparto [Decidido, D-010]
 | Quién | Qué |
@@ -47,12 +47,12 @@ Lo que **no** se recorta: auth, aislamiento por usuario, citas válidas, desplie
 | Claves de Groq y Gemini | Creadas y verificadas (D-040, D-041). Gemini en Free Tier: 100 embeddings/min por proyecto |
 | Corte A | **Terminado 2026-11-07** (meta era 6-nov): auth, espacios, fuentes TXT/PDF; 54 pruebas y `scripts/smoke.sh` (25 verificaciones) en verde. DOCX/PPTX llegaron después (D-047). Plan: `docs/superpowers/plans/2026-11-05-corte-a.md` |
 | Corte B | **Terminado 2026-11-07** (meta era 10-nov): embeddings en la ingesta (+ backfill), recuperación vector → FTS → primeros, generaciones (resumen, quiz, flashcards) y chat con citas, cuota diaria. 133 pruebas y `scripts/smoke.sh` con 51 verificaciones en verde. Plan: `docs/superpowers/plans/2026-11-07-corte-b.md` |
-| Despliegue | No iniciado |
-| Frontend nuevo | A cargo de César (D-048). Hoy: página provisional; prototipo previo retirado y `next build` en verde |
+| Despliegue | A cargo de Anghely: su proyecto de Vercel despliega cada fusión a `master` (D-050) |
+| Frontend nuevo | **Hecho** por Anghely: NorthSpace sobre `/api/v1` (PR #2 y #3; D-051) |
 | D2L | Fuera del sprint |
 
-## Frontend previo (repo de Anghely)
-**Retirado el 2026-11-07 (D-048).** Era Next.js 16 + React 19 + TS + Tailwind: una sola pantalla sin persistencia, `gpt-4o-mini`, chatbot "Aurora", rutas `/api/{generate,chat,academic,env-check,institutional/upload}`. Sigue en el historial de git como referencia visual.
+## Frontend previo (prototipo)
+Reemplazado por NorthSpace (D-051). Era Next.js 16 + React 19 + TS + Tailwind: una sola pantalla sin persistencia, `gpt-4o-mini`, chatbot "Aurora", rutas `/api/{generate,chat,academic,env-check,institutional/upload}`. Sigue en el historial de git como referencia visual.
 
 ## Pendientes y riesgos abiertos
 | # | Tema | Estado |
