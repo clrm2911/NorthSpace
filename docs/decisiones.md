@@ -238,3 +238,9 @@ Con la documentación oficial de Vercel (functions/limitations, configuring-func
 - César: las flashcards en un documento no tienen sentido (se ve la respuesta junto a la pregunta). Se reemplazan sus botones PDF y Word por **Repasar**, una vista con una tarjeta a la vez que se voltea (clic, Espacio o Enter), con ◀ ▶ o flechas para navegar y Esc para cerrar. Ajusta D-052 solo para las tarjetas; resumen y cuestionario siguen en PDF y Word.
 - Se descartaron exportar a Anki/Quizlet y un PDF para recortar.
 - [Por defecto] El código de `exportar.ts` que arma la tabla de tarjetas se conserva aunque ya no se use, para no tocar los generadores de PDF y Word la víspera de la sustentación.
+
+### D-055 · El cuestionario se responde en la app, sin PDF ni Word · Decidido · 2026-11-23
+- César: el cuestionario debe practicarse, no descargarse. Su botón PDF/Word se reemplaza por **Responder**: una pregunta a la vez con sus opciones; al elegir se revela la correcta en verde y, si falló, la elegida en rojo, con la explicación y la fuente. ◀ ▶ o flechas navegan, 1–4 o a–d eligen, Esc cierra; al responder todas muestra "Obtuviste N de M" y permite intentar de nuevo. Ajusta D-052: solo el resumen sigue en PDF y Word.
+- [Por defecto] Las respuestas no se guardan (se pierden al cerrar): guardarlas exigiría cambiar el API y el esquema.
+- [Por defecto] Como en D-054, el código de `exportar.ts` para el cuestionario se conserva aunque ya no se use.
+- Ese mismo día se quitó del Estudio la herramienta "Tabla de datos" (estaba desactivada como "Próximamente").

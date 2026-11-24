@@ -934,6 +934,30 @@ svg {
 .flashcard-nav button:disabled { opacity: .4; cursor: default; }
 .flashcards-empty { color: #697789; font-size: 11px; }
 
+/* Cuestionario interactivo */
+.quiz-modal { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+.quiz-card { width: 100%; display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid rgba(121,174,178,.4); border-radius: 14px; background: #fff; box-shadow: 0 10px 26px rgba(65,79,94,.10); }
+.quiz-question { color: var(--ink); font-size: 14.5px; line-height: 1.45; }
+.quiz-options { display: flex; flex-direction: column; gap: 7px; }
+.quiz-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 1px solid rgba(121,174,178,.4); border-radius: 10px; background: #fbfdfd; color: var(--ink); font-size: 12px; text-align: left; transition: background .15s, border-color .15s; }
+.quiz-option.libre:hover { border-color: #4d8d99; background: #f1f8f8; }
+.quiz-option:disabled { cursor: default; }
+.quiz-option.correcta { border-color: #4f9a6a; background: #e9f6ee; color: #24563a; }
+.quiz-option.incorrecta { border-color: #c0605a; background: #fbecea; color: #7a2f2a; }
+.quiz-option.atenuada { opacity: .55; }
+.quiz-letter { flex: 0 0 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #eef4f4; color: #4d8d99; font-size: 10.5px; font-weight: 700; text-transform: uppercase; }
+.quiz-option.correcta .quiz-letter { background: #4f9a6a; color: #fff; }
+.quiz-option.incorrecta .quiz-letter { background: #c0605a; color: #fff; }
+.quiz-mark { margin-left: auto; font-weight: 700; }
+.quiz-feedback { padding: 10px 12px; border-radius: 10px; font-size: 11.5px; line-height: 1.5; }
+.quiz-feedback.ok { background: #f0f8f3; border: 1px solid rgba(79,154,106,.35); }
+.quiz-feedback.fail { background: #fdf3f2; border: 1px solid rgba(192,96,90,.3); }
+.quiz-feedback strong { display: block; margin-bottom: 3px; color: var(--ink); }
+.quiz-feedback p { margin: 0 0 4px; color: #4a5866; }
+.quiz-feedback small { color: #9aa2a9; font-size: 10px; }
+.quiz-result { display: flex; align-items: center; gap: 14px; margin-top: 14px; color: #4a5866; font-size: 12.5px; }
+.quiz-result button { padding: 6px 12px; border: 1px solid rgba(121,174,178,.55); border-radius: 8px; background: #fff; color: #4d8d99; font-size: 11px; }
+
 /* Eliminar un material del Estudio */
 .file-delete { position: absolute; top: 4px; right: 6px; width: 18px; height: 18px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #abb2b5; font-size: 15px; line-height: 1; }
 .file-delete:hover:not(:disabled) { background: rgba(188,116,116,.1); color: #bc7474; }

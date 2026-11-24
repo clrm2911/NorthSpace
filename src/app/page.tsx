@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { descargarBlob } from "./estudio/descarga";
 import { armarDocumento, detalleCorto, ETIQUETA, nombreArchivo, type Generacion } from "./estudio/exportar";
 import Tarjetas from "./estudio/Tarjetas";
+import Cuestionario from "./estudio/Cuestionario";
 
 type User = { id: string; email: string; name: string };
 type Espacio = { id: string; nombre: string; materia?: string | null; fuentesCount: number; updatedAt: string };
@@ -692,6 +693,8 @@ export default function Home() {
                   <span className="file-actions">
                     {item.tipo === "flashcards" ? (
                       <button onClick={() => setRepaso(item)} aria-label={`Repasar ${ETIQUETA[item.tipo]}`}>Repasar</button>
+                    ) : item.tipo === "quiz" ? (
+                      <button onClick={() => setRepaso(item)} aria-label={`Responder ${ETIQUETA[item.tipo]}`}>Responder</button>
                     ) : (
                       <>
                     <button onClick={() => exportar(item, "pdf")} disabled={!!busy} aria-label={`Descargar ${ETIQUETA[item.tipo]} en PDF`}>
@@ -711,8 +714,18 @@ export default function Home() {
         </div>
       </section>
 
-      {repaso && (
+      {repaso?.tipo === "flashcards" && (
         <Tarjetas
+          generacion={repaso}
+          titulo={`${ETIQUETA[repaso.tipo]} — ${activeSpace?.nombre || "Espacio"}`}
+          fuentes={fuentes}
+          onClose={() => setRepaso(null)}
+        />
+      )}
+
+      {repaso?.tipo === "quiz" && (
+        <Cuestionario
+          key={repaso.id}
           generacion={repaso}
           titulo={`${ETIQUETA[repaso.tipo]} — ${activeSpace?.nombre || "Espacio"}`}
           fuentes={fuentes}
