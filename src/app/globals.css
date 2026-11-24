@@ -855,9 +855,16 @@ svg {
 .citations span { border-radius: 10px; background: #eef4f2; color: #71858a; padding: 3px 7px; font-size: 8px; }
 .notice { margin: 0 0 8px; border: 1px solid rgba(185,149,89,.22); border-radius: 8px; background: #fdfaf1; color: #8d7650; padding: 7px 9px; font-size: 9.5px; }
 .results-list { flex: 1; min-height: 180px; overflow-y: auto; }
-.result-card { border: 1px solid rgba(112,132,143,.11); border-radius: 10px; background: rgba(255,255,255,.68); margin-top: 8px; padding: 9px; }
-.result-type { color: #b08d56; font-size: 8px; text-transform: uppercase; letter-spacing: 1.2px; }
-.result-card p { color: #697789; font-size: 9.5px; line-height: 1.45; margin: 5px 0 0; }
+.file-card { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 8px; align-items: center; border: 1px solid rgba(112,132,143,.11); border-radius: 10px; background: rgba(255,255,255,.68); margin-top: 8px; padding: 9px; }
+.file-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: rgba(176,141,86,.1); color: #b08d56; }
+.file-icon svg { width: 16px; height: 16px; }
+.file-info { display: flex; flex-direction: column; min-width: 0; }
+.file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; }
+.file-meta { color: #697789; font-size: 9px; margin-top: 2px; }
+.file-actions { grid-column: 2; display: flex; gap: 6px; margin-top: 4px; }
+.file-actions button { min-width: 52px; height: 24px; border: 1px solid rgba(121,174,178,.55); border-radius: 7px; background: #fff; color: #4d8d99; font-size: 9.5px; font-weight: 600; }
+.file-actions button:hover:not(:disabled) { background: rgba(115,177,183,.12); }
+.file-actions button:disabled { opacity: .5; cursor: default; }
 .studio-card:disabled, .send-button:disabled { cursor: not-allowed; opacity: .55; }
 .modal-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(36,49,62,.28); backdrop-filter: blur(12px); }
 .auth-card { width: min(390px, calc(100vw - 32px)); display: flex; flex-direction: column; position: relative; border: 1px solid rgba(185,149,89,.28); border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,252,.98), rgba(246,248,244,.98)); box-shadow: 0 24px 70px rgba(52,67,78,.24); padding: 26px; }

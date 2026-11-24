@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { descargarBlob } from "./estudio/descarga";
+import { armarDocumento, detalleCorto, ETIQUETA, nombreArchivo, type Generacion } from "./estudio/exportar";
 
 type User = { id: string; email: string; name: string };
 type Espacio = { id: string; nombre: string; materia?: string | null; fuentesCount: number; updatedAt: string };
@@ -14,17 +16,6 @@ type Fuente = {
 };
 type Cita = { fuenteId: string; nombreArchivo: string; pagina?: number | null; fragmento: string };
 type ChatMensaje = { id: string; rol: "user" | "assistant"; contenido: string; fuentesCitadas?: Cita[]; createdAt: string };
-type Generacion = {
-  id: string;
-  tipo: "resumen" | "quiz" | "flashcards";
-  contenido: {
-    texto?: string;
-    preguntas?: Array<{ pregunta: string; opciones: string[]; correcta: number; explicacion: string; fuenteId: string }>;
-    tarjetas?: Array<{ frente: string; reverso: string; fuenteId: string }>;
-  };
-  fuentesCitadas: Array<{ fuenteId: string; nombreArchivo: string; pagina?: number | null }>;
-  createdAt: string;
-};
 
 const icons = {
   compass: (
@@ -415,6 +406,24 @@ export default function Home() {
     }
   }
 
+  // Arma el archivo en el navegador (D-052); las librerías se cargan solo al hacer clic.
+  async function exportar(g: Generacion, ext: "pdf" | "docx") {
+    const espacio = activeSpace?.nombre || "Espacio";
+    setBusy(`export-${g.id}`);
+    setNotice("");
+    try {
+      const documento = armarDocumento(g, espacio, fuentes);
+      const blob = ext === "pdf"
+        ? await (await import("./estudio/pdf")).crearPdf(documento)
+        : await (await import("./estudio/word")).crearWord(documento);
+      descargarBlob(blob, nombreArchivo(g, espacio, ext));
+    } catch {
+      setNotice("No fue posible crear el archivo");
+    } finally {
+      setBusy("");
+    }
+  }
+
   async function generate(type: "resumen" | "quiz" | "flashcards") {
     if (!activeId || !token) return;
     setBusy(type);
@@ -610,11 +619,22 @@ export default function Home() {
 
             <div className="results-list">
               {generaciones.map((item) => (
-                <article className="result-card" key={item.id}>
-                  <span className="result-type">{item.tipo}</span>
-                  {item.tipo === "resumen" && <p>{item.contenido?.texto}</p>}
-                  {item.tipo === "quiz" && <p>{item.contenido?.preguntas?.length || 0} preguntas listas para practicar</p>}
-                  {item.tipo === "flashcards" && <p>{item.contenido?.tarjetas?.length || 0} tarjetas creadas</p>}
+                <article className="file-card" key={item.id}>
+                  <span className="file-icon">{icons.document}</span>
+                  <span className="file-info">
+                    <strong className="file-name">{ETIQUETA[item.tipo]} — {activeSpace?.nombre || "Espacio"}</strong>
+                    <small className="file-meta">
+                      {new Date(item.createdAt).toLocaleString("es-CO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · {detalleCorto(item)}
+                    </small>
+                  </span>
+                  <span className="file-actions">
+                    <button onClick={() => exportar(item, "pdf")} disabled={!!busy} aria-label={`Descargar ${ETIQUETA[item.tipo]} en PDF`}>
+                      {busy === `export-${item.id}` ? "···" : "PDF"}
+                    </button>
+                    <button onClick={() => exportar(item, "docx")} disabled={!!busy} aria-label={`Descargar ${ETIQUETA[item.tipo]} en Word`}>
+                      Word
+                    </button>
+                  </span>
                 </article>
               ))}
               {!generaciones.length && <div className="studio-empty"><div className="crystal">◆</div><p>Los resultados de estudio aparecerán aquí.</p></div>}
