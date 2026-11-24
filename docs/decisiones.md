@@ -220,3 +220,10 @@ Con la documentación oficial de Vercel (functions/limitations, configuring-func
 - Anghely entregó el frontend NorthSpace sobre `/api/v1` (PR #2 y #3 en el oficial; `scripts/check-db.mjs` con `npm run db:init` y `npm run db:check`). Con eso queda cerrada la parte de frontend de D-048.
 - El oficial trabaja con dos ramas: `Develop` (a donde llega todo lo nuevo, PR #4 la sincronizó con `master`) y `master` (despliegue en Vercel). Las dos reciben **solo archivos funcionales**.
 - Este respaldo privado es la copia completa: el código del oficial más `docs/`, `respaldo/` y el `AGENTS.md` completo. Para traer lo nuevo del oficial: `git fetch oficial && git merge oficial/Develop`. Para enviar cambios: rama desde `oficial/Develop` con solo los archivos funcionales y PR a `Develop`.
+
+### D-052 · Estudio exportable a PDF y Word en el navegador (jsPDF + docx) · Decidido · 2026-11-23
+- César pidió que el material de Estudio (resumen, cuestionario, tarjetas) se entregue como archivos. Eligió hacerlo por fases: **Fase 1** archivos PDF y Word; **Fase 2** vista interactiva, si queda tiempo. Diseño en `docs/superpowers/specs/2026-11-23-exportar-estudio-design.md`.
+- Los archivos se arman en el navegador a partir de la `Generacion` que ya devuelve el API: sin cambios de backend, contrato ni BD, y sin guardar archivos (respeta D-020).
+- [Por defecto] Dependencias nuevas, versiones exactas: `jspdf` 4.2.1 y `docx` 9.15.2 (se evitó 9.16.0, publicada el 19-nov, por ser demasiado reciente). Se cargan con `import()` dinámico solo al hacer clic.
+- Descartados: diálogo de impresión del navegador (no es descarga directa y no da Word) y HTML guardado como `.doc` (Word muestra advertencia).
+- Limitación: la fuente estándar del PDF (Helvetica, WinAnsi) cubre tildes, ñ, ¿ y ¡, pero no símbolos como letras griegas o flechas.
