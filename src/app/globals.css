@@ -730,6 +730,11 @@ svg {
   margin-top: 10px;
 }
 
+/* Con un número impar de herramientas, la última ocupa la fila entera. */
+.studio-grid .studio-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .studio-card {
   min-height: 54px;
   display: flex;
@@ -770,10 +775,6 @@ svg {
   color: #b08d56;
 }
 
-.glyph-3 {
-  background: #eef1f4;
-  color: #7288a0;
-}
 
 .studio-card > span:last-child {
   display: flex;

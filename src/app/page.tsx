@@ -676,7 +676,6 @@ export default function Home() {
               <button className="studio-card" onClick={() => generate("resumen")} disabled={!!busy || !activeId || !seleccionadas.length}><span className="tool-glyph">▱</span><span><strong>Resumen escrito</strong><small>{busy === "resumen" ? "Generando..." : "Ideas clave"}</small></span></button>
               <button className="studio-card" onClick={() => generate("flashcards")} disabled={!!busy || !activeId || !seleccionadas.length}><span className="tool-glyph glyph-1">▧</span><span><strong>Tarjetas didácticas</strong><small>{busy === "flashcards" ? "Generando..." : "Memoria"}</small></span></button>
               <button className="studio-card" onClick={() => generate("quiz")} disabled={!!busy || !activeId || !seleccionadas.length}><span className="tool-glyph glyph-2">?</span><span><strong>Cuestionario</strong><small>{busy === "quiz" ? "Generando..." : "Práctica"}</small></span></button>
-              <button className="studio-card" disabled><span className="tool-glyph glyph-3">≡</span><span><strong>Tabla de datos</strong><small>Próximamente</small></span></button>
             </div>
 
             <div className="results-list">
