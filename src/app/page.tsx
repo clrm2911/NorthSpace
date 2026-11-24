@@ -94,6 +94,23 @@ export default function Home() {
   const fileRef = useRef<HTMLInputElement>(null);
   const activeSpace = espacios.find((item) => item.id === activeId);
 
+  // Fuentes desmarcadas por espacio (D-053): así toda fuente nueva entra marcada y cada espacio guarda su selección.
+  const [excluidasPorEspacio, setExcluidasPorEspacio] = useState<Record<string, string[]>>({});
+  const excluidas = excluidasPorEspacio[activeId] ?? [];
+  const fuentesListas = fuentes.filter((item) => item.estado === "listo");
+  const seleccionadas = fuentesListas.filter((item) => !excluidas.includes(item.id));
+
+  function toggleFuente(id: string) {
+    setExcluidasPorEspacio((prev) => {
+      const actuales = prev[activeId] ?? [];
+      return { ...prev, [activeId]: actuales.includes(id) ? actuales.filter((x) => x !== id) : [...actuales, id] };
+    });
+  }
+
+  function marcarTodas(marcar: boolean) {
+    setExcluidasPorEspacio((prev) => ({ ...prev, [activeId]: marcar ? [] : fuentesListas.map((item) => item.id) }));
+  }
+
   async function request(path: string, options: RequestInit = {}, forceToken?: string) {
     const sessionToken = forceToken ?? token;
     const headers = new Headers(options.headers || {});
@@ -425,13 +442,15 @@ export default function Home() {
   }
 
   async function generate(type: "resumen" | "quiz" | "flashcards") {
-    if (!activeId || !token) return;
+    if (!activeId || !token || !seleccionadas.length) return;
+    // Sin fuentes desmarcadas no se envía fuenteIds: el backend usa todas las listas.
+    const fuenteIds = seleccionadas.length < fuentesListas.length ? seleccionadas.map((item) => item.id) : undefined;
     setBusy(type);
     setNotice("");
     try {
       const item = (await request(`/api/v1/espacios/${activeId}/generaciones`, {
         method: "POST",
-        body: JSON.stringify({ tipo: type, cantidad: type === "quiz" ? 5 : type === "flashcards" ? 10 : undefined }),
+        body: JSON.stringify({ tipo: type, cantidad: type === "quiz" ? 5 : type === "flashcards" ? 10 : undefined, fuenteIds }),
       })) as Generacion;
       setGeneraciones((items) => [item, ...items]);
       await loadEspacios(undefined, activeId);
@@ -487,6 +506,11 @@ export default function Home() {
 
         <div className="panel-heading sources-heading">
           <span>Fuentes</span>
+          {fuentesListas.length > 1 && (
+            <button className="select-all" onClick={() => marcarTodas(seleccionadas.length < fuentesListas.length)}>
+              {seleccionadas.length < fuentesListas.length ? "Marcar todas" : "Desmarcar todas"}
+            </button>
+          )}
           <button className="icon-button" aria-label="Añadir fuente" onClick={() => fileRef.current?.click()} disabled={!activeId}>{icons.plus}</button>
         </div>
         <input ref={fileRef} className="hidden-input" type="file" accept=".pdf,.docx,.pptx,.txt" multiple onChange={uploadFiles} />
@@ -495,6 +519,14 @@ export default function Home() {
           <div className="source-list">
             {fuentes.map((source) => (
               <div className="source-item" key={source.id}>
+                <input
+                  type="checkbox"
+                  className="source-check"
+                  aria-label={`Usar ${source.nombreArchivo} en el Estudio`}
+                  checked={source.estado === "listo" && !excluidas.includes(source.id)}
+                  disabled={source.estado !== "listo"}
+                  onChange={() => toggleFuente(source.id)}
+                />
                 <span className="source-type">{source.tipo.toUpperCase()}</span>
                 <span className="source-info">
                   <strong>{source.nombreArchivo}</strong>
@@ -609,11 +641,18 @@ export default function Home() {
               <div><span className="eyebrow">ESTUDIO</span><h2>Crear conocimiento</h2></div>
               <button className="icon-button" aria-label="Opciones">{icons.sliders}</button>
             </div>
+            {fuentesListas.length > 0 && (
+              <p className={`studio-sources ${seleccionadas.length ? "" : "studio-sources-empty"}`}>
+                {seleccionadas.length
+                  ? `Usando ${seleccionadas.length} de ${fuentesListas.length} ${fuentesListas.length === 1 ? "fuente" : "fuentes"}`
+                  : "Marca al menos una fuente para generar"}
+              </p>
+            )}
 
             <div className="studio-grid">
-              <button className="studio-card" onClick={() => generate("resumen")} disabled={!!busy || !activeId}><span className="tool-glyph">▱</span><span><strong>Resumen escrito</strong><small>{busy === "resumen" ? "Generando..." : "Ideas clave"}</small></span></button>
-              <button className="studio-card" onClick={() => generate("flashcards")} disabled={!!busy || !activeId}><span className="tool-glyph glyph-1">▧</span><span><strong>Tarjetas didácticas</strong><small>{busy === "flashcards" ? "Generando..." : "Memoria"}</small></span></button>
-              <button className="studio-card" onClick={() => generate("quiz")} disabled={!!busy || !activeId}><span className="tool-glyph glyph-2">?</span><span><strong>Cuestionario</strong><small>{busy === "quiz" ? "Generando..." : "Práctica"}</small></span></button>
+              <button className="studio-card" onClick={() => generate("resumen")} disabled={!!busy || !activeId || !seleccionadas.length}><span className="tool-glyph">▱</span><span><strong>Resumen escrito</strong><small>{busy === "resumen" ? "Generando..." : "Ideas clave"}</small></span></button>
+              <button className="studio-card" onClick={() => generate("flashcards")} disabled={!!busy || !activeId || !seleccionadas.length}><span className="tool-glyph glyph-1">▧</span><span><strong>Tarjetas didácticas</strong><small>{busy === "flashcards" ? "Generando..." : "Memoria"}</small></span></button>
+              <button className="studio-card" onClick={() => generate("quiz")} disabled={!!busy || !activeId || !seleccionadas.length}><span className="tool-glyph glyph-2">?</span><span><strong>Cuestionario</strong><small>{busy === "quiz" ? "Generando..." : "Práctica"}</small></span></button>
               <button className="studio-card" disabled><span className="tool-glyph glyph-3">≡</span><span><strong>Tabla de datos</strong><small>Próximamente</small></span></button>
             </div>
 

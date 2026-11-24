@@ -823,7 +823,7 @@ svg {
 .empty-space { height: 42px; border: 1px dashed rgba(185,149,89,.32); border-radius: 9px; background: rgba(255,255,255,.45); color: #8b7a5a; font-size: 10.5px; }
 .sources-heading { margin-top: 4px; }
 .source-list { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 100px; overflow-y: auto; }
-.source-item { min-height: 45px; display: grid; grid-template-columns: 34px 1fr 20px; align-items: center; gap: 7px; border: 1px solid rgba(112,132,143,.10); border-radius: 8px; background: rgba(255,255,255,.62); padding: 5px 6px; }
+.source-item { min-height: 45px; display: grid; grid-template-columns: 14px 34px 1fr 20px; align-items: center; gap: 7px; border: 1px solid rgba(112,132,143,.10); border-radius: 8px; background: rgba(255,255,255,.62); padding: 5px 6px; }
 .source-type { height: 27px; display: grid; place-items: center; border-radius: 7px; background: #edf4f3; color: #6699a0; font-size: 7.5px; font-weight: 800; }
 .source-info { display: flex; flex-direction: column; min-width: 0; }
 .source-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.5px; }
@@ -895,3 +895,10 @@ svg {
     padding-right: 12px;
   }
 }
+
+/* Selección de fuentes para el Estudio (D-053) */
+.source-check { width: 14px; height: 14px; margin: 0; accent-color: #4d8d99; cursor: pointer; }
+.source-check:disabled { cursor: default; opacity: .4; }
+.select-all { margin-left: auto; margin-right: 6px; border: 0; background: transparent; color: #4d8d99; font-size: 9.5px; font-weight: 600; }
+.studio-sources { margin: 0 0 8px; color: #697789; font-size: 9.5px; }
+.studio-sources-empty { color: #bc7474; }
