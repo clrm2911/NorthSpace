@@ -68,8 +68,13 @@ export function armarDocumento(g: Generacion, espacio: string, fuentes: FuenteRe
   };
 }
 
+// Las marcas [S1] / [S1, S2] sirven en la app; en el archivo sobran (las fuentes van listadas al final).
+function sinMarcas(texto: string) {
+  return texto.replace(/\s*\[S\d+(?:\s*,\s*S\d+)*\]/g, "");
+}
+
 function bloquesResumen(g: Generacion): Bloque[] {
-  const parrafos = (g.contenido.texto ?? "")
+  const parrafos = sinMarcas(g.contenido.texto ?? "")
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);

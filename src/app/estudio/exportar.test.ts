@@ -65,6 +65,17 @@ describe("armarDocumento", () => {
     expect(doc.bloques.at(-1)).toEqual({ tipo: "lista", items: ["analisis.pdf (p. 3)", "notas.docx"] });
   });
 
+  it("resumen: quita las marcas de cita [S1] y [S1, S2] del texto", () => {
+    const conMarcas = {
+      ...resumen,
+      contenido: { texto: "- La fotosíntesis produce glucosa [S1].\n- La clorofila absorbe luz [S1, S2][S3] roja.\n\nOtro párrafo [S2]" },
+    };
+    expect(armarDocumento(conMarcas, "Biología", fuentes).bloques.slice(0, 2)).toEqual([
+      { tipo: "parrafo", texto: "- La fotosíntesis produce glucosa.\n- La clorofila absorbe luz roja." },
+      { tipo: "parrafo", texto: "Otro párrafo" },
+    ]);
+  });
+
   it("cuestionario: preguntas con opciones a)–d) y respuestas al final", () => {
     const doc = armarDocumento(quiz, "Compiladores", fuentes);
     expect(doc.titulo).toBe("Cuestionario — Compiladores");
