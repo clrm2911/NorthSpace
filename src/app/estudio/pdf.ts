@@ -44,7 +44,9 @@ export async function crearPdf(documento: Documento): Promise<Blob> {
       escribir(bloque.texto, 11, "normal");
       y += 3;
     } else if (bloque.tipo === "lista") {
-      bloque.items.forEach((item, i) => escribir(item, 11, i === 0 ? "bold" : "normal", i === 0 ? MARGEN : MARGEN + 5, i === 0 ? ancho : ancho - 5));
+      const sangria = bloque.titulo ? 5 : 0;
+      if (bloque.titulo) escribir(bloque.titulo, 11, "bold");
+      bloque.items.forEach((item) => escribir(item, 11, "normal", MARGEN + sangria, ancho - sangria));
       y += 4;
     } else {
       dibujarTabla(bloque.encabezados, bloque.filas);

@@ -8,7 +8,8 @@ const doc: Documento = {
   subtitulo: "Compiladores · 23 de noviembre de 2026",
   bloques: [
     { tipo: "seccion", texto: "Preguntas" },
-    { tipo: "lista", items: ["1. ¿Qué produce el análisis léxico?", "a) Árboles", "b) Tokens"] },
+    { tipo: "lista", titulo: "1. ¿Qué produce el análisis léxico?", items: ["a) Árboles", "b) Tokens"] },
+    { tipo: "lista", items: ["analisis.pdf (p. 3)", "notas.docx"] },
     { tipo: "parrafo", texto: "Año, señal, ¡listo!" },
     { tipo: "tabla", encabezados: ["Frente", "Reverso"], filas: [["Token", "Unidad léxica"]] },
   ],

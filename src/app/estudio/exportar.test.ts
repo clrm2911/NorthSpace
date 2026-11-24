@@ -74,7 +74,8 @@ describe("armarDocumento", () => {
     expect(iRespuestas).toBeGreaterThan(iPreguntas);
     expect(doc.bloques[iPreguntas + 1]).toEqual({
       tipo: "lista",
-      items: ["1. ¿Qué produce el análisis léxico?", "a) Árboles", "b) Tokens", "c) Bytecode", "d) Errores"],
+      titulo: "1. ¿Qué produce el análisis léxico?",
+      items: ["a) Árboles", "b) Tokens", "c) Bytecode", "d) Errores"],
     });
     expect(doc.bloques.slice(iRespuestas + 1)).toContainEqual({
       tipo: "lista",

@@ -16,7 +16,7 @@ export type Generacion = {
 export type Bloque =
   | { tipo: "seccion"; texto: string }
   | { tipo: "parrafo"; texto: string }
-  | { tipo: "lista"; items: string[] }
+  | { tipo: "lista"; titulo?: string; items: string[] } // con título: el título en negrita y los ítems con sangría
   | { tipo: "tabla"; encabezados: [string, string]; filas: [string, string][] };
 
 export type Documento = { titulo: string; subtitulo: string; bloques: Bloque[] };
@@ -92,7 +92,8 @@ function bloquesQuiz(g: Generacion, fuente: (id: string) => string): Bloque[] {
     { tipo: "seccion", texto: "Preguntas" },
     ...preguntas.map((p, i): Bloque => ({
       tipo: "lista",
-      items: [`${i + 1}. ${p.pregunta}`, ...p.opciones.map((o, j) => `${LETRAS[j]}) ${o}`)],
+      titulo: `${i + 1}. ${p.pregunta}`,
+      items: p.opciones.map((o, j) => `${LETRAS[j]}) ${o}`),
     })),
     { tipo: "seccion", texto: "Respuestas" },
     {

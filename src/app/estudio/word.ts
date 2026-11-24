@@ -13,14 +13,18 @@ function convertir(bloque: Bloque): Array<Paragraph | Table> {
   if (bloque.tipo === "seccion") return [new Paragraph({ text: bloque.texto, heading: HeadingLevel.HEADING_2 })];
   if (bloque.tipo === "parrafo") return [new Paragraph({ text: bloque.texto, spacing: { after: 160 } })];
   if (bloque.tipo === "lista") {
-    return bloque.items.map(
-      (item, i) =>
-        new Paragraph({
-          children: [new TextRun({ text: item, bold: i === 0 })],
-          indent: i === 0 ? undefined : { left: 360 },
-          spacing: { after: i === bloque.items.length - 1 ? 200 : 40 },
-        }),
-    );
+    const titulo = bloque.titulo ? [new Paragraph({ children: [new TextRun({ text: bloque.titulo, bold: true })], spacing: { after: 40 } })] : [];
+    return [
+      ...titulo,
+      ...bloque.items.map(
+        (item, i) =>
+          new Paragraph({
+            text: item,
+            indent: bloque.titulo ? { left: 360 } : undefined,
+            spacing: { after: i === bloque.items.length - 1 ? 200 : 40 },
+          }),
+      ),
+    ];
   }
   return [
     new Table({
