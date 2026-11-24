@@ -822,7 +822,7 @@ svg {
 .space-item small { color: #9aa3aa; font-size: 8.5px; margin-top: 2px; }
 .empty-space { height: 42px; border: 1px dashed rgba(185,149,89,.32); border-radius: 9px; background: rgba(255,255,255,.45); color: #8b7a5a; font-size: 10.5px; }
 .sources-heading { margin-top: 4px; }
-.source-list { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 100px; max-height: 230px; overflow-y: auto; }
+.source-list { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 100px; overflow-y: auto; }
 .source-item { min-height: 45px; display: grid; grid-template-columns: 34px 1fr 20px; align-items: center; gap: 7px; border: 1px solid rgba(112,132,143,.10); border-radius: 8px; background: rgba(255,255,255,.62); padding: 5px 6px; }
 .source-type { height: 27px; display: grid; place-items: center; border-radius: 7px; background: #edf4f3; color: #6699a0; font-size: 7.5px; font-weight: 800; }
 .source-info { display: flex; flex-direction: column; min-width: 0; }
