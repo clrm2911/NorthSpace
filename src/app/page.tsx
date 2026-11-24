@@ -637,6 +637,13 @@ export default function Home() {
               <textarea
                 value={prompt}
                 onChange={(event) => setPrompt(event.target.value)}
+                onKeyDown={(event) => {
+                  // Enter envía; Shift+Enter hace salto de línea; no envía mientras se compone un carácter (IME).
+                  if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+                    event.preventDefault();
+                    event.currentTarget.form?.requestSubmit();
+                  }
+                }}
                 placeholder={activeId ? "Pregunta algo a tu espacio..." : "Primero crea o selecciona un espacio..."}
                 aria-label="Pregunta a NorthSpace"
                 maxLength={4000}
