@@ -227,3 +227,9 @@ Con la documentación oficial de Vercel (functions/limitations, configuring-func
 - [Por defecto] Dependencias nuevas, versiones exactas: `jspdf` 4.2.1 y `docx` 9.15.2 (se evitó 9.16.0, publicada el 19-nov, por ser demasiado reciente). Se cargan con `import()` dinámico solo al hacer clic.
 - Descartados: diálogo de impresión del navegador (no es descarga directa y no da Word) y HTML guardado como `.doc` (Word muestra advertencia).
 - Limitación: la fuente estándar del PDF (Helvetica, WinAnsi) cubre tildes, ñ, ¿ y ¡, pero no símbolos como letras griegas o flechas.
+
+### D-053 · El Estudio genera a partir de las fuentes que elija el usuario · Decidido · 2026-11-23
+- César pidió que el usuario elija la o las fuentes con que se arma cada material del Estudio. Eligió la opción A: casillas en la lista de Fuentes, todas marcadas por defecto (como NotebookLM).
+- Contrato, cambio aditivo: `GeneracionCreate.fuenteIds` (opcional, 1–100 UUID). Sin el campo se usan todas las fuentes `listo`, como antes.
+- [Por defecto] Un id que no sea fuente `listo` del espacio responde 400 `VALIDACION` en vez de ignorarse, para que el usuario no crea que se usó su selección. La búsqueda sigue filtrando por `espacio_id` y `estado = listo` (aislamiento y RAG estricto).
+- Fuera de alcance por ahora: el chat sigue usando todas las fuentes.
