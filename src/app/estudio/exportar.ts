@@ -29,6 +29,10 @@ export const ETIQUETA: Record<Generacion["tipo"], string> = {
   flashcards: "Tarjetas",
 };
 
+export function nombreFuente(fuentes: FuenteRef[], id: string): string {
+  return fuentes.find((f) => f.id === id)?.nombreArchivo ?? "Fuente eliminada";
+}
+
 const SIN_CONTENIDO: Bloque = { tipo: "parrafo", texto: "Este material no tiene contenido." };
 const LETRAS = "abcd";
 
@@ -60,7 +64,7 @@ export function detalleCorto(g: Generacion): string {
 
 export function armarDocumento(g: Generacion, espacio: string, fuentes: FuenteRef[]): Documento {
   const fecha = new Date(g.createdAt).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
-  const fuente = (id: string) => fuentes.find((f) => f.id === id)?.nombreArchivo ?? "Fuente eliminada";
+  const fuente = (id: string) => nombreFuente(fuentes, id);
   return {
     titulo: `${ETIQUETA[g.tipo]} — ${espacio}`,
     subtitulo: `${espacio} · ${fecha}`,

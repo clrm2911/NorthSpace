@@ -233,3 +233,8 @@ Con la documentación oficial de Vercel (functions/limitations, configuring-func
 - Contrato, cambio aditivo: `GeneracionCreate.fuenteIds` (opcional, 1–100 UUID). Sin el campo se usan todas las fuentes `listo`, como antes.
 - [Por defecto] Un id que no sea fuente `listo` del espacio responde 400 `VALIDACION` en vez de ignorarse, para que el usuario no crea que se usó su selección. La búsqueda sigue filtrando por `espacio_id` y `estado = listo` (aislamiento y RAG estricto).
 - Fuera de alcance por ahora: el chat sigue usando todas las fuentes.
+
+### D-054 · Las tarjetas se repasan en la app, sin PDF ni Word · Decidido · 2026-11-23
+- César: las flashcards en un documento no tienen sentido (se ve la respuesta junto a la pregunta). Se reemplazan sus botones PDF y Word por **Repasar**, una vista con una tarjeta a la vez que se voltea (clic, Espacio o Enter), con ◀ ▶ o flechas para navegar y Esc para cerrar. Ajusta D-052 solo para las tarjetas; resumen y cuestionario siguen en PDF y Word.
+- Se descartaron exportar a Anki/Quizlet y un PDF para recortar.
+- [Por defecto] El código de `exportar.ts` que arma la tabla de tarjetas se conserva aunque ya no se use, para no tocar los generadores de PDF y Word la víspera de la sustentación.

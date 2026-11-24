@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { descargarBlob } from "./estudio/descarga";
 import { armarDocumento, detalleCorto, ETIQUETA, nombreArchivo, type Generacion } from "./estudio/exportar";
+import Tarjetas from "./estudio/Tarjetas";
 
 type User = { id: string; email: string; name: string };
 type Espacio = { id: string; nombre: string; materia?: string | null; fuentesCount: number; updatedAt: string };
@@ -88,6 +89,7 @@ export default function Home() {
   const [notice, setNotice] = useState("");
 
   const [newSpaceOpen, setNewSpaceOpen] = useState(false);
+  const [repaso, setRepaso] = useState<Generacion | null>(null);
   const [spaceName, setSpaceName] = useState("");
   const [spaceMateria, setSpaceMateria] = useState("");
 
@@ -667,12 +669,18 @@ export default function Home() {
                     </small>
                   </span>
                   <span className="file-actions">
+                    {item.tipo === "flashcards" ? (
+                      <button onClick={() => setRepaso(item)} aria-label={`Repasar ${ETIQUETA[item.tipo]}`}>Repasar</button>
+                    ) : (
+                      <>
                     <button onClick={() => exportar(item, "pdf")} disabled={!!busy} aria-label={`Descargar ${ETIQUETA[item.tipo]} en PDF`}>
                       {busy === `export-${item.id}` ? "···" : "PDF"}
                     </button>
                     <button onClick={() => exportar(item, "docx")} disabled={!!busy} aria-label={`Descargar ${ETIQUETA[item.tipo]} en Word`}>
                       Word
                     </button>
+                      </>
+                    )}
                   </span>
                 </article>
               ))}
@@ -681,6 +689,15 @@ export default function Home() {
           </aside>
         </div>
       </section>
+
+      {repaso && (
+        <Tarjetas
+          generacion={repaso}
+          titulo={`${ETIQUETA[repaso.tipo]} — ${activeSpace?.nombre || "Espacio"}`}
+          fuentes={fuentes}
+          onClose={() => setRepaso(null)}
+        />
+      )}
 
       {newSpaceOpen && (
         <div className="modal-backdrop">
