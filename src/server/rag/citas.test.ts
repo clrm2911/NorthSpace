@@ -40,6 +40,39 @@ describe("citarGeneracion: quiz y flashcards", () => {
   it("si no queda ningún ítem válido → null (el servicio responde 502)", () => {
     expect(citarGeneracion("quiz", { preguntas: [p("S7")] }, fuentes, 5)).toBeNull();
   });
+
+  describe("no deja etiquetas internas en los textos que lee el estudiante", () => {
+    const explicacion = (texto: string) => {
+      const r = citarGeneracion("quiz", { preguntas: [{ ...p("S1"), explicacion: texto }] }, fuentes, 5);
+      return (r?.contenido as { preguntas: { explicacion: string }[] }).preguntas[0].explicacion;
+    };
+
+    it("cambia «el contexto de S1» y «según S2» por el nombre del archivo", () => {
+      expect(explicacion("El contexto de S1 indica que son tres operandos.")).toBe("«uno.pdf» indica que son tres operandos.");
+      expect(explicacion("Según S2, el análisis es léxico.")).toBe("Según «dos.txt», el análisis es léxico.");
+      expect(explicacion("Como dice la fuente S2, es LL(1).")).toBe("Como dice «dos.txt», es LL(1).");
+    });
+
+    it("quita las etiquetas entre corchetes, también las lenticulares", () => {
+      expect(explicacion("Son tres operandos [S1].")).toBe("Son tres operandos.");
+      expect(explicacion("Son tres【S1】 y cuatro [S1, S2].")).toBe("Son tres y cuatro.");
+    });
+
+    it("no toca un S1 que es parte del contenido ni etiquetas que no se entregaron", () => {
+      expect(explicacion("La producción S1 → a S2 genera la cadena.")).toBe("La producción S1 → a S2 genera la cadena.");
+      expect(explicacion("El contexto de S9 lo dice.")).toBe("El contexto de S9 lo dice.");
+    });
+
+    it("limpia pregunta, opciones y los dos lados de las tarjetas", () => {
+      const q = citarGeneracion("quiz", { preguntas: [{ ...p("S1", "¿Qué dice la fuente S1?"), opciones: ["a [S1]", "b", "c", "d"] }] }, fuentes, 5);
+      expect((q?.contenido as { preguntas: { pregunta: string; opciones: string[] }[] }).preguntas[0]).toMatchObject({
+        pregunta: "¿Qué dice «uno.pdf»?",
+        opciones: ["a", "b", "c", "d"],
+      });
+      const f = citarGeneracion("flashcards", { tarjetas: [{ frente: "Según S1, ¿qué es?", reverso: "Un AFD [S1].", fuente: "S1" }] }, fuentes, 5);
+      expect((f?.contenido as { tarjetas: unknown[] }).tarjetas[0]).toEqual({ frente: "Según «uno.pdf», ¿qué es?", reverso: "Un AFD.", fuenteId: "id-1" });
+    });
+  });
 });
 
 describe("citarGeneracion: resumen", () => {

@@ -47,3 +47,9 @@ graphify-out/
 
 # Prisma Client generado (prisma generate)
 src/generated/
+
+# contexto de desarrollo y privado: no se publica
+/docs/
+/respaldo/
+/AGENTS.md
+/CLAUDE.md

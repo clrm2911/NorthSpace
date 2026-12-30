@@ -24,6 +24,32 @@ function filtrarEtiquetas(texto: string, letra: "S" | "C", validas: Set<string>)
   return { texto: limpio, usadas };
 }
 
+// Los textos de quiz y tarjetas se muestran tal cual: no deben nombrar las etiquetas internas [Sn].
+// «el contexto de S1», «la fuente S1» → «nombre»; «según S2» → «según «nombre»»; [S1] o 【S1】 se quitan.
+// Un S1 suelto no se toca: puede ser parte del contenido (p. ej., una gramática).
+const FUERA = "(?<![\\p{L}\\p{N}])";
+const HASTA = "(?![\\p{L}\\p{N}])";
+const MENCION = new RegExp(`${FUERA}(?:(?:el|la)\\s+)?(?:contexto|fuente|documento)\\s+(?:de\\s+)?S(\\d+)${HASTA}`, "giu");
+const SEGUN = new RegExp(`${FUERA}(según)\\s+S(\\d+)${HASTA}`, "giu");
+const CORCHETES = /\s*[\[【]S\d+(?:\s*,\s*S\d+)*[\]】]/g;
+
+function sinEtiquetas(texto: string, porEtiqueta: Map<string, FuenteCtx>): string {
+  const nombre = (n: string) => porEtiqueta.get(`S${n}`)?.nombreArchivo;
+  return texto
+    .replace(MENCION, (todo, n: string) => (nombre(n) ? `«${nombre(n)}»` : todo))
+    .replace(SEGUN, (todo, segun: string, n: string) => (nombre(n) ? `${segun} «${nombre(n)}»` : todo))
+    .replace(CORCHETES, "");
+}
+
+function limpiarItem(item: Record<string, unknown>, porEtiqueta: Map<string, FuenteCtx>) {
+  return Object.fromEntries(
+    Object.entries(item).map(([k, v]) => [
+      k,
+      typeof v === "string" ? sinEtiquetas(v, porEtiqueta) : Array.isArray(v) ? v.map((x) => (typeof x === "string" ? sinEtiquetas(x, porEtiqueta) : x)) : v,
+    ]),
+  );
+}
+
 // null = no quedó nada válido (el servicio responde 502).
 export function citarGeneracion<T extends keyof Salidas>(
   tipo: T,
@@ -43,7 +69,7 @@ export function citarGeneracion<T extends keyof Salidas>(
   const items = ((salida as Record<string, { fuente: string }[]>)[clave] ?? [])
     .filter((it) => porEtiqueta.has(it.fuente))
     .slice(0, cantidad)
-    .map(({ fuente, ...resto }) => ({ ...resto, fuenteId: porEtiqueta.get(fuente)!.fuenteId }));
+    .map(({ fuente, ...resto }) => ({ ...limpiarItem(resto, porEtiqueta), fuenteId: porEtiqueta.get(fuente)!.fuenteId }));
   if (!items.length) return null;
   return { contenido: { [clave]: items }, fuentesCitadas: unicas(items.map((i) => i.fuenteId), porId) };
 }

@@ -13,6 +13,10 @@ const SISTEMA = [
   "Devuelve solo JSON con el esquema indicado.",
 ].join("\n");
 
+// Lo leen los estudiantes tal cual: la etiqueta va solo en `fuente` (citas.ts limpia lo que se cuele).
+const PARA_EL_ESTUDIANTE =
+  " Los demás campos los lee el estudiante: escríbelos directamente sobre el contenido, sin mencionar etiquetas como S1 ni hablar del «contexto» o de «la fuente».";
+
 const TAREA: Record<TipoGeneracion, (n: number) => string> = {
   resumen: () =>
     "Escribe un resumen de estudio de las fuentes: las ideas principales y los conceptos clave, en párrafos breves o viñetas. Como máximo unas 400 palabras y nunca más largo que el propio contexto: si el contexto es breve, el resumen es breve; no rellenes. " +
@@ -20,10 +24,12 @@ const TAREA: Record<TipoGeneracion, (n: number) => string> = {
   quiz: (n) =>
     `Escribe ${n} preguntas de opción múltiple sobre el contenido. Cada una tiene exactamente 4 opciones y una sola correcta; ` +
     "`correcta` es el índice de esa opción (0 a 3) y conviene variar su posición. `explicacion` justifica la respuesta con el contexto. " +
-    "`fuente` es la etiqueta de la fuente de donde sale la pregunta. Si el contexto no alcanza para todas, escribe menos.",
+    "`fuente` es la etiqueta de la fuente de donde sale la pregunta. Si el contexto no alcanza para todas, escribe menos." +
+    PARA_EL_ESTUDIANTE,
   flashcards: (n) =>
     `Escribe ${n} tarjetas de estudio. \`frente\`: un concepto o una pregunta corta; \`reverso\`: la respuesta breve; ` +
-    "`fuente`: la etiqueta de la fuente de donde sale. Si el contexto no alcanza para todas, escribe menos.",
+    "`fuente`: la etiqueta de la fuente de donde sale. Si el contexto no alcanza para todas, escribe menos." +
+    PARA_EL_ESTUDIANTE,
 };
 
 export function promptGeneracion(tipo: TipoGeneracion, contexto: string, cantidad: number): Prompt {

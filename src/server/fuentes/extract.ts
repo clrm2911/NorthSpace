@@ -2,6 +2,8 @@ import type { Segmento } from "./chunk";
 import type { TipoArchivo } from "./tipo";
 
 async function extraerPdf(bytes: Uint8Array): Promise<Segmento[]> {
+  // Define DOMMatrix, Path2D e ImageData (vía @napi-rs/canvas), que pdfjs-dist necesita y Vercel no trae.
+  await import("pdf-parse/worker");
   const { PDFParse } = await import("pdf-parse");
   const parser = new PDFParse({ data: bytes });
   try {
