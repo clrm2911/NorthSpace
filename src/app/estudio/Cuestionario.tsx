@@ -34,6 +34,7 @@ export default function Cuestionario({ generacion, titulo, fuentes, onClose }: P
   }
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return; // atajos como Ctrl+C no responden
     if (event.key === "Escape") return onClose();
     if (event.key === "ArrowRight") return ir(1);
     if (event.key === "ArrowLeft") return ir(-1);

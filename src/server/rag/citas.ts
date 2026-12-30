@@ -25,20 +25,22 @@ function filtrarEtiquetas(texto: string, letra: "S" | "C", validas: Set<string>)
 }
 
 // Los textos de quiz y tarjetas se muestran tal cual: no deben nombrar las etiquetas internas [Sn].
-// «el contexto de S1», «la fuente S1» → «nombre»; «según S2» → «según «nombre»»; [S1] o 【S1】 se quitan.
+// «el contexto de S1», «la fuente S1» → «nombre»; «según S2» → «según «nombre»»; [S1] o 【S1】 se quitan
+// solo si la etiqueta se entregó y queda texto: [S0] puede ser contenido (p. ej., un estado de un autómata).
 // Un S1 suelto no se toca: puede ser parte del contenido (p. ej., una gramática).
 const FUERA = "(?<![\\p{L}\\p{N}])";
 const HASTA = "(?![\\p{L}\\p{N}])";
 const MENCION = new RegExp(`${FUERA}(?:(?:el|la)\\s+)?(?:contexto|fuente|documento)\\s+(?:de\\s+)?S(\\d+)${HASTA}`, "giu");
 const SEGUN = new RegExp(`${FUERA}(según)\\s+S(\\d+)${HASTA}`, "giu");
-const CORCHETES = /\s*[\[【]S\d+(?:\s*,\s*S\d+)*[\]】]/g;
+const CORCHETES = /\s*[\[【](S\d+(?:\s*,\s*S\d+)*)[\]】]/g;
 
 function sinEtiquetas(texto: string, porEtiqueta: Map<string, FuenteCtx>): string {
   const nombre = (n: string) => porEtiqueta.get(`S${n}`)?.nombreArchivo;
-  return texto
+  const limpio = texto
     .replace(MENCION, (todo, n: string) => (nombre(n) ? `«${nombre(n)}»` : todo))
     .replace(SEGUN, (todo, segun: string, n: string) => (nombre(n) ? `${segun} «${nombre(n)}»` : todo))
-    .replace(CORCHETES, "");
+    .replace(CORCHETES, (todo, dentro: string) => (dentro.split(",").every((e) => porEtiqueta.has(e.trim())) ? "" : todo));
+  return limpio.trim() ? limpio : texto;
 }
 
 function limpiarItem(item: Record<string, unknown>, porEtiqueta: Map<string, FuenteCtx>) {

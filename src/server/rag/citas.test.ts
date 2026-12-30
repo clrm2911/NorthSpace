@@ -63,6 +63,12 @@ describe("citarGeneracion: quiz y flashcards", () => {
       expect(explicacion("El contexto de S9 lo dice.")).toBe("El contexto de S9 lo dice.");
     });
 
+    it("no borra corchetes que son contenido (p. ej., estados de un autómata)", () => {
+      const opciones = ["[S0]", "[S1]", "[S2]", "[S3]"];
+      const q = citarGeneracion("quiz", { preguntas: [{ ...p("S1"), opciones }] }, fuentes, 5);
+      expect((q?.contenido as { preguntas: { opciones: string[] }[] }).preguntas[0].opciones).toEqual(opciones);
+    });
+
     it("limpia pregunta, opciones y los dos lados de las tarjetas", () => {
       const q = citarGeneracion("quiz", { preguntas: [{ ...p("S1", "¿Qué dice la fuente S1?"), opciones: ["a [S1]", "b", "c", "d"] }] }, fuentes, 5);
       expect((q?.contenido as { preguntas: { pregunta: string; opciones: string[] }[] }).preguntas[0]).toMatchObject({
